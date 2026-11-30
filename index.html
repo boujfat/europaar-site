@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" id="metaDesc" content="منصة إخبارية رقمية تنقل أبرز مستجدات الهجرة والإقامة والعمل والسياسة والاقتصاد والرياضة في أوروبا باللغة العربية.">
+<link rel="canonical" id="canonicalLink" href="https://europaar.com/">
 <title>أوروبا بالعربية | أخبار أوروبا</title>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <style>
@@ -664,7 +666,30 @@ header {
   font-size: 15px;
   line-height: 1.95;
   margin: 0 0 20px;
+}
+
+.modal-text p {
+  margin: 0 0 14px;
   white-space: pre-line;
+}
+
+.modal-text h3 {
+  color: var(--light);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 18px 0 8px;
+  padding-right: 10px;
+  border-right: 3px solid var(--accent);
+}
+
+.modal-text ul {
+  margin: 0 0 16px;
+  padding-right: 22px;
+}
+
+.modal-text li {
+  margin-bottom: 7px;
+  color: #e6eeff;
 }
 
 .modal-actions {
@@ -899,7 +924,7 @@ footer {
       </div>
       <h3 class="modal-title" id="modalTitle"></h3>
       <div class="modal-date" id="modalDate"></div>
-      <p class="modal-text" id="modalText"></p>
+      <div class="modal-text" id="modalText"></div>
       <div class="modal-actions" id="modalActions">
         <button class="share-btn" onclick="shareCurrentArticle()">مشاركة الخبر</button>
       </div>
@@ -921,13 +946,45 @@ footer {
 <script>
 const articles = [
   {
-  cat: 'الهجرة والإقامة',
-  title: 'أجور العمال الموسميين في أوروبا 2026.. فوارق حادة واستغلال للمهاجرين',
-  publishedAt: '2026-11-30T01:15:00',
-  desc: 'تباين كبير في الأجور اليومية للعمال الموسميين بأوروبا لعام 2026 بين 120 يورو في هولندا و57 يورو في إسبانيا، مقابل استغلال حاد للمهاجرين غير النظاميين.',
-  body: 'كشفت معطيات مقارنة حول أجور العمال الموسميين في أوروبا لعام 2026 عن تباين كبير بين الدول والقطاعات الفلاحية، حيث يبدأ الأجر الخام اليومي (على أساس 8 ساعات عمل) من نحو 120 يورو في هولندا (بحد أدنى 14.99 يورو للساعة لمن هم في سن 21 فأكثر منذ يوليوز 2026)، و111 يورو في ألمانيا (13.90 يورو للساعة منذ يناير 2026 مع استفادة عمال القطاف كاملة)، وحوالي 98 يورو في فرنسا (بعد رفع الحد الأدنى SMIC إلى 12.31 يورو خاماً للساعة في يونيو 2026). في المقابل، يتراوح الأجر اليومي في إيطاليا غالباً بين 64 و80 يورو خاماً وفق العقود الإقليمية (8 إلى 10 يورو للساعة مع تعويض إضافي 30.44%)، بينما يبدأ في إسبانيا من 57.82 يورو لليوم في العقود الموسمية الأقل من 120 يوماً، ونحو 60 يورو خاماً مقابل 6.5 ساعات لقطف الفراولة في ويلبة. على الجانب الآخر، يواجه المهاجرون الجدد غير النظاميين واقعاً أشد قسوة وأجوراً متدنية للغاية تصل إلى نحو 5 يوروهات للساعة (قرابة 40 يورو لليوم) في دفيئات ألمرية بإسبانيا، و3 إلى 4 يوروهات للساعة (نحو 30 يورو لليوم) في كازيرتا بإيطاليا تحت قبضة شبكات السماسرة المعروفة بـ"الكابورالاتو"، وسط تحذيرات من عدم التزام بعض الشركات بالحد الأدنى القانوني ودعوات للاحتفاظ بعقود العمل وكشوف الأجر والتعامل حصراً عبر القنوات الرسمية. المصادر: شبكة راي نيوز الإيطالية (Rai News)، صحيفة إل دياريو الإسبانية (elDiario.es)، صحيفة إل باييس الإسبانية (El País)، دويتشه فيله الإسبانية (DW Español).',
-  img: 'seasonal-wages-2026.jpg',
-  fallbackImg: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800'
+    slug: 'seasonal-wages-europe-2026',
+    cat: 'الهجرة والإقامة',
+    title: 'أجور العمال الموسميين في أوروبا 2026.. فوارق حادة واستغلال للمهاجرين',
+    publishedAt: '2026-11-30T01:15:00',
+    desc: 'تباين كبير في الأجور اليومية للعمال الموسميين بأوروبا لعام 2026 بين 120 يورو في هولندا و57 يورو في إسبانيا، مقابل استغلال حاد للمهاجرين غير النظاميين.',
+    sections: [
+      {
+        type: 'p',
+        text: 'كشفت معطيات مقارنة حول أجور العمال الموسميين في أوروبا لعام 2026 عن تباين كبير بين الدول والقطاعات الفلاحية، حيث يختلف الأجر اليومي بشكل واضح حسب القوانين الوطنية والاتفاقيات القطاعية.'
+      },
+      {
+        type: 'h3',
+        text: 'الأجور اليومية في أبرز الدول الأوروبية'
+      },
+      {
+        type: 'ul',
+        items: [
+          'هولندا: يبدأ الأجر الخام اليومي (على أساس 8 ساعات عمل) من نحو 120 يورو، بحد أدنى 14.99 يورو للساعة لمن هم في سن 21 فأكثر منذ يوليوز 2026.',
+          'ألمانيا: نحو 111 يورو يومياً (13.90 يورو للساعة منذ يناير 2026 مع استفادة عمال القطاف كاملة).',
+          'فرنسا: حوالي 98 يورو يومياً بعد رفع الحد الأدنى SMIC إلى 12.31 يورو خاماً للساعة في يونيو 2026.',
+          'إيطاليا: يتراوح غالباً بين 64 و80 يورو خاماً وفق العقود الإقليمية (8 إلى 10 يورو للساعة مع تعويض إضافي 30.44%).',
+          'إسبانيا: يبدأ من 57.82 يورو لليوم في العقود الموسمية الأقل من 120 يوماً، ونحو 60 يورو خاماً مقابل 6.5 ساعات لقطف الفراولة في ويلبة.'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'واقع الاستغلال ونصائح عملية للعمال'
+      },
+      {
+        type: 'p',
+        text: 'على الجانب الآخر، يواجه المهاجرون الجدد غير النظاميين واقعاً أشد قسوة وأجوراً متدنية للغاية تصل إلى نحو 5 يوروهات للساعة (قرابة 40 يورو لليوم) في دفيئات ألمرية بإسبانيا، و3 إلى 4 يوروهات للساعة (نحو 30 يورو لليوم) في كازيرتا بإيطاليا تحت قبضة شبكات السماسرة المعروفة بـ"الكابورالاتو".'
+      },
+      {
+        type: 'p',
+        text: 'وتترافق هذه الأوضاع مع تحذيرات من عدم التزام بعض الشركات بالحد الأدنى القانوني، ودعوات للاحتفاظ بعقود العمل وكشوف الأجر والتعامل حصراً عبر القنوات الرسمية. المصادر: شبكة راي نيوز الإيطالية (Rai News)، صحيفة إل دياريو الإسبانية (elDiario.es)، صحيفة إل باييس الإسبانية (El País)، دويتشه فيله الإسبانية (DW Español).'
+      }
+    ],
+    img: 'seasonal-wages-2026.jpg',
+    fallbackImg: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800'
   },
   {
     cat: 'السياسة والاقتصاد',
@@ -1101,6 +1158,100 @@ function normalizeArabic(text) {
     .replace(/ئ/g, 'ي');
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function slugifyTitle(title, index) {
+  const cleaned = String(title || '')
+    .replace(/[^\u0600-\u06FFa-zA-Z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 60);
+  return cleaned ? `${cleaned}-${index + 1}` : `article-${index + 1}`;
+}
+
+function getArticleSlug(item, index) {
+  return item.slug ? String(item.slug).trim() : slugifyTitle(item.title, index);
+}
+
+function getArticleUrl(item, index) {
+  const slug = getArticleSlug(item, index);
+  const url = new URL(window.location.href);
+  url.searchParams.set('article', slug);
+  return url.toString();
+}
+
+function syncUrlWithArticle(item, index) {
+  try {
+    const url = new URL(window.location.href);
+    if (item && typeof index === 'number' && index >= 0) {
+      url.searchParams.set('article', getArticleSlug(item, index));
+      history.replaceState({ articleIndex: index }, '', url.toString());
+    } else {
+      url.searchParams.delete('article');
+      history.replaceState({}, '', url.toString());
+    }
+  } catch (_) {}
+}
+
+function updateSeoMeta(item, index) {
+  const defaultTitle = 'أوروبا بالعربية | أخبار أوروبا';
+  const defaultDesc = 'منصة إخبارية رقمية تنقل أبرز مستجدات الهجرة والإقامة والعمل والسياسة والاقتصاد والرياضة في أوروبا باللغة العربية.';
+  const titleEl = document.querySelector('title');
+  const descEl = document.getElementById('metaDesc');
+  const canonEl = document.getElementById('canonicalLink');
+
+  if (item && typeof index === 'number' && index >= 0) {
+    if (titleEl) titleEl.textContent = `${item.title} | أوروبا بالعربية`;
+    if (descEl) descEl.setAttribute('content', item.desc || defaultDesc);
+    if (canonEl) canonEl.setAttribute('href', `https://europaar.com/?article=${encodeURIComponent(getArticleSlug(item, index))}`);
+  } else {
+    if (titleEl) titleEl.textContent = defaultTitle;
+    if (descEl) descEl.setAttribute('content', defaultDesc);
+    if (canonEl) canonEl.setAttribute('href', 'https://europaar.com/');
+  }
+}
+
+function extractArticleSearchText(item) {
+  const parts = [item.title || '', item.desc || '', item.cat || '', item.body || ''];
+  if (Array.isArray(item.sections)) {
+    item.sections.forEach(sec => {
+      if (!sec) return;
+      if (sec.text) parts.push(sec.text);
+      if (Array.isArray(sec.items)) parts.push(sec.items.join(' '));
+    });
+  }
+  return parts.join(' ');
+}
+
+function renderArticleContent(item, containerEl) {
+  if (!containerEl) return;
+  if (Array.isArray(item.sections) && item.sections.length) {
+    containerEl.innerHTML = item.sections.map(sec => {
+      if (!sec) return '';
+      if (sec.type === 'h3' && sec.text) {
+        return `<h3>${escapeHtml(sec.text)}</h3>`;
+      }
+      if (sec.type === 'ul' && Array.isArray(sec.items) && sec.items.length) {
+        const lis = sec.items.map(li => `<li>${escapeHtml(li)}</li>`).join('');
+        return `<ul>${lis}</ul>`;
+      }
+      if (sec.text) {
+        return `<p>${escapeHtml(sec.text)}</p>`;
+      }
+      return '';
+    }).join('');
+    return;
+  }
+
+  containerEl.innerHTML = `<p>${escapeHtml(item.body || item.desc || '')}</p>`;
+}
+
 function formatPublishTime(item) {
   if (!item.publishedAt) return item.date || 'مادة إخبارية';
   const pubDate = new Date(item.publishedAt);
@@ -1122,6 +1273,7 @@ function formatPublishTime(item) {
 
 let currentCategory = 'الكل';
 let activeArticle = null;
+let activeArticleIndex = -1;
 
 function toggleMenu(forceState = null) {
   const drawer = document.getElementById('drawerMenu');
@@ -1135,8 +1287,10 @@ function toggleMenu(forceState = null) {
 
 function goHome(e) {
   if (e) e.preventDefault();
-  closeModal();
+  closeModal(false);
   toggleMenu(false);
+  syncUrlWithArticle(null, -1);
+  updateSeoMeta(null, -1);
   const input = document.getElementById('search');
   if (input) input.value = '';
   const allBtn = document.getElementById('allNewsBtn');
@@ -1154,7 +1308,7 @@ function getFilteredArticles() {
 
   return articles.filter(a => {
     const matchesCat = q ? true : (currentCategory === 'الكل' || a.cat === currentCategory);
-    const haystack = normalizeArabic(`${a.title} ${a.desc} ${a.cat} ${a.body || ''}`);
+    const haystack = normalizeArabic(extractArticleSearchText(a));
     const matchesQuery = !q || haystack.includes(q);
     return matchesCat && matchesQuery;
   });
@@ -1187,13 +1341,13 @@ function render(list) {
     const onErr = a.fallbackImg ? `onerror="this.onerror=null;this.src='${a.fallbackImg}'"` : '';
     return `
       <article class="card" onclick="openArticleByIndex(${realIndex})">
-        <img src="${a.img}" ${onErr} alt="${a.title}" loading="lazy">
+        <img src="${a.img}" ${onErr} alt="${escapeHtml(a.title)}" loading="lazy">
         <div class="card-content">
-          <span class="category">${a.cat}</span>
-          <h3>${a.title}</h3>
-          <p>${a.desc}</p>
+          <span class="category">${escapeHtml(a.cat)}</span>
+          <h3>${escapeHtml(a.title)}</h3>
+          <p>${escapeHtml(a.desc)}</p>
           <div class="meta">
-            <span>🕒 ${timeLabel}</span>
+            <span>🕒 ${escapeHtml(timeLabel)}</span>
             <span class="open-article">قراءة الخبر ←</span>
           </div>
         </div>
@@ -1228,10 +1382,12 @@ function clearSearch() {
   input.focus();
 }
 
-function openArticleByIndex(index) {
+function openArticleByIndex(index, updateUrl = true) {
   const item = articles[index];
   if (!item) return;
   activeArticle = item;
+  activeArticleIndex = index;
+
   const imgEl = document.getElementById('modalImg');
   imgEl.style.display = 'block';
   imgEl.onerror = item.fallbackImg ? function() { this.onerror = null; this.src = item.fallbackImg; } : null;
@@ -1240,22 +1396,41 @@ function openArticleByIndex(index) {
   document.getElementById('modalCat').textContent = item.cat;
   document.getElementById('modalTitle').textContent = item.title;
   document.getElementById('modalDate').textContent = `🕒 نُشر: ${formatPublishTime(item)}`;
-  document.getElementById('modalText').textContent = item.body || item.desc;
+  renderArticleContent(item, document.getElementById('modalText'));
   document.getElementById('modalActions').innerHTML = `
     <button class="share-btn" onclick="shareCurrentArticle()">مشاركة الخبر</button>
   `;
   document.getElementById('articleModal').classList.add('open');
+
+  if (updateUrl) {
+    syncUrlWithArticle(item, index);
+  }
+  updateSeoMeta(item, index);
+}
+
+function openArticleBySlugFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const slugParam = params.get('article');
+    if (!slugParam) return;
+    const normalizedParam = decodeURIComponent(slugParam).trim();
+    const idx = articles.findIndex((a, i) => getArticleSlug(a, i) === normalizedParam);
+    if (idx !== -1) {
+      openArticleByIndex(idx, false);
+    }
+  } catch (_) {}
 }
 
 function openInfoPage(key) {
   const page = infoPages[key];
   if (!page) return;
   activeArticle = null;
+  activeArticleIndex = -1;
   document.getElementById('modalImg').style.display = 'none';
   document.getElementById('modalCat').textContent = page.cat;
   document.getElementById('modalTitle').textContent = page.title;
   document.getElementById('modalDate').textContent = page.subtitle;
-  document.getElementById('modalText').textContent = page.text;
+  document.getElementById('modalText').innerHTML = `<p>${escapeHtml(page.text)}</p>`;
 
   const contactBtn = key === 'contact'
     ? `<a href="mailto:europaarabi@gmail.com" class="share-btn" style="text-decoration:none;display:inline-block">مراسلة البريد الإلكتروني</a>`
@@ -1268,8 +1443,14 @@ function openInfoPage(key) {
   document.getElementById('articleModal').classList.add('open');
 }
 
-function closeModal() {
+function closeModal(resetUrl = true) {
   document.getElementById('articleModal').classList.remove('open');
+  if (resetUrl && activeArticle) {
+    activeArticle = null;
+    activeArticleIndex = -1;
+    syncUrlWithArticle(null, -1);
+    updateSeoMeta(null, -1);
+  }
 }
 
 function closeModalOnBackdrop(e) {
@@ -1281,7 +1462,7 @@ function closeModalOnBackdrop(e) {
 async function shareCurrentArticle() {
   if (!activeArticle) return;
   const shareText = `${activeArticle.title} - أوروبا بالعربية`;
-  const shareUrl = window.location.href;
+  const shareUrl = getArticleUrl(activeArticle, activeArticleIndex);
 
   if (navigator.share) {
     try {
@@ -1315,6 +1496,7 @@ document.getElementById('date').textContent = new Date().toLocaleDateString('ar'
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 render(articles);
+openArticleBySlugFromUrl();
 </script>
 </body>
 </html>
