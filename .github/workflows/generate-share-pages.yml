@@ -1,0 +1,132 @@
+name: Generate Article Share Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - '.github/workflows/generate-share-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-share-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate share wrapper HTML files from index.html
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const vm = require("vm");
+
+          const indexContent = fs.readFileSync("index.html", "utf8");
+          const match = indexContent.match(/const\s+articles\s*=\s*(\[[\s\S]*?\n\]);/);
+          if (!match) {
+            throw new Error("Could not find const articles = [...] in index.html");
+          }
+
+          const articles = vm.runInNewContext(match[1]);
+          if (!Array.isArray(articles) || !articles.length) {
+            throw new Error("Articles array is empty or invalid");
+          }
+
+          const outDir = path.join("share");
+          fs.mkdirSync(outDir, { recursive: true });
+
+          const escapeAttr = (str) => String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+          const toAbsoluteImage = (img) => {
+            if (!img) return "https://europaarabi.com/logo.jpg";
+            if (/^https?:\/\//i.test(img)) return img;
+            return "https://europaarabi.com/" + String(img).replace(/^\/+/, "");
+          };
+
+          const slugifyFallback = (title, idx) => {
+            const cleaned = String(title || "")
+              .replace(/[^\u0600-\u06FFa-zA-Z0-9\s-]/g, "")
+              .trim()
+              .replace(/\s+/g, "-")
+              .slice(0, 60);
+            return cleaned ? `${cleaned}-${idx + 1}` : `article-${idx + 1}`;
+          };
+
+          let createdCount = 0;
+
+          articles.forEach((article, idx) => {
+            const slug = (article.slug && String(article.slug).trim()) || slugifyFallback(article.title, idx);
+            const title = `${article.title || "خبر"} | أوروبا بالعربية`;
+            const desc = article.desc || "منصة إخبارية رقمية تنقل أبرز مستجدات الهجرة والإقامة والعمل والسياسة والاقتصاد والرياضة في أوروبا باللغة العربية.";
+            const imgUrl = toAbsoluteImage(article.img || article.fallbackImg);
+            const shareUrl = `https://europaarabi.com/share/${encodeURIComponent(slug)}.html`;
+            const targetUrl = `https://europaarabi.com/?article=${encodeURIComponent(slug)}`;
+
+            const html = `<!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <!-- Google tag (gtag.js) -->
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-H81RXHXV2G"></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag("js", new Date());
+            gtag("config", "G-H81RXHXV2G");
+          </script>
+          <title>${escapeAttr(title)}</title>
+          <meta name="description" content="${escapeAttr(desc)}">
+          <link rel="canonical" href="${escapeAttr(targetUrl)}">
+          <meta property="og:type" content="article">
+          <meta property="og:site_name" content="أوروبا بالعربية">
+          <meta property="og:locale" content="ar_AR">
+          <meta property="og:title" content="${escapeAttr(title)}">
+          <meta property="og:description" content="${escapeAttr(desc)}">
+          <meta property="og:image" content="${escapeAttr(imgUrl)}">
+          <meta property="og:image:width" content="1200">
+          <meta property="og:image:height" content="630">
+          <meta property="og:url" content="${escapeAttr(shareUrl)}">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="${escapeAttr(title)}">
+          <meta name="twitter:description" content="${escapeAttr(desc)}">
+          <meta name="twitter:image" content="${escapeAttr(imgUrl)}">
+          <meta http-equiv="refresh" content="0; url=${escapeAttr(targetUrl)}">
+          <script>
+            window.location.replace(${JSON.stringify(targetUrl)});
+          </script>
+          </head>
+          <body style="background:#080f25;color:#f5f7ff;font-family:sans-serif;text-align:center;padding:40px;">
+          <p>جاري نقلك إلى المقال...</p>
+          <p><a href="${escapeAttr(targetUrl)}" style="color:#62a5ff;">اضغط هنا إذا لم يتم توجيهك تلقائياً</a></p>
+          </body>
+          </html>
+          `;
+
+            fs.writeFileSync(path.join(outDir, `${slug}.html`), html.trim() + "\n", "utf8");
+            createdCount++;
+          });
+
+          console.log(`Generated ${createdCount} share pages in share/`);
+          '
+
+      - name: Commit and push generated share pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add share/
+          if git diff --staged --quiet; then
+            echo "No changes to share pages."
+          else
+            git commit -m "chore: auto-generate article share pages"
+            git push
+          fi
