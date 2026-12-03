@@ -100,7 +100,6 @@ jobs:
           <meta name="twitter:title" content="${escapeAttr(title)}">
           <meta name="twitter:description" content="${escapeAttr(desc)}">
           <meta name="twitter:image" content="${escapeAttr(imgUrl)}">
-          <meta http-equiv="refresh" content="0; url=${escapeAttr(targetUrl)}">
           <script>
             window.location.replace(${JSON.stringify(targetUrl)});
           </script>
