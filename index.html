@@ -416,7 +416,7 @@ header {
   align-items: center;
   gap: 10px;
   margin: 28px 0 16px;
-  scroll-margin-top: 190px;
+  scroll-margin-top: 155px;
 }
 
 .section-title h2 {
@@ -1122,7 +1122,7 @@ footer {
     width: 92%;
   }
   .section-title {
-    scroll-margin-top: 175px;
+    scroll-margin-top: 145px;
   }
   .section-title h2 {
     font-size: 18px;
@@ -1138,7 +1138,7 @@ footer {
 </head>
 <body>
 
-<header>
+<header id="mainSiteHeader">
   <div class="top">
     <span id="date"></span>
     <span>🌐 الصفحة الإخبارية الرسمية</span>
@@ -1170,7 +1170,7 @@ footer {
       <label class="drawer-search-label" for="search">ابحث في أوروبا بالعربية</label>
       <form class="drawer-search-pill" onsubmit="event.preventDefault(); submitDrawerSearch();">
         <button type="submit" class="drawer-search-go" aria-label="تنفيذ البحث">↑</button>
-        <input class="drawer-search-input" id="search" type="search" autocomplete="off" placeholder="ابحث..." oninput="handleSearchInput()" onchange="handleSearchInput()">
+        <input class="drawer-search-input" id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث..." oninput="handleSearchInput()" onchange="handleSearchInput()">
         <button class="drawer-search-clear" id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="مسح البحث">✕</button>
       </form>
     </div>
@@ -2843,7 +2843,17 @@ let currentCategory = 'الكل';
 let activeArticle = null;
 let activeArticleIndex = -1;
 
-function toggleMenu(forceState = null) {
+function scrollToNewsSection() {
+  const newsEl = document.getElementById('news');
+  const headerEl = document.getElementById('mainSiteHeader');
+  if (!newsEl) return;
+
+  const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 120;
+  const targetY = Math.max(0, newsEl.getBoundingClientRect().top + window.scrollY - headerHeight - 10);
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+}
+
+function toggleMenu(forceState = null, shouldFocusSearch = true) {
   const drawer = document.getElementById('drawerMenu');
   const btn = document.getElementById('menuToggleBtn');
   if (!drawer || !btn) return;
@@ -2851,7 +2861,7 @@ function toggleMenu(forceState = null) {
   drawer.classList.toggle('open', shouldOpen);
   btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
   btn.textContent = shouldOpen ? '✕' : '☰';
-  if (shouldOpen) {
+  if (shouldOpen && shouldFocusSearch) {
     setTimeout(() => {
       const searchInput = document.getElementById('search');
       if (searchInput) searchInput.focus();
@@ -2862,7 +2872,7 @@ function toggleMenu(forceState = null) {
 function goHome(e) {
   if (e) e.preventDefault();
   closeModal(false);
-  toggleMenu(false);
+  toggleMenu(false, false);
   syncUrlWithArticle(null, -1);
   updateSeoMeta(null, -1);
   const input = document.getElementById('search');
@@ -3009,11 +3019,8 @@ function filterNews(cat, btn, shouldScroll = false) {
   render(getFilteredArticles());
 
   if (shouldScroll) {
-    toggleMenu(false);
-    const newsSection = document.getElementById('news');
-    if (newsSection) {
-      newsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    toggleMenu(false, false);
+    scrollToNewsSection();
   }
 }
 
@@ -3025,14 +3032,18 @@ function submitDrawerSearch() {
   const input = document.getElementById('search');
   const q = input ? input.value.trim() : '';
   render(getFilteredArticles());
-  toggleMenu(false);
-  const newsEl = document.getElementById('news');
-  if (newsEl) {
-    newsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+
   if (!q) {
-    toggleMenu(true);
+    toggleMenu(true, true);
+    return;
   }
+
+  if (input) input.blur();
+  toggleMenu(false, false);
+
+  requestAnimationFrame(() => {
+    scrollToNewsSection();
+  });
 }
 
 function handleSearchFilterChange() {
@@ -3046,6 +3057,7 @@ function handleSearchFilterChange() {
     });
   }
   render(getFilteredArticles());
+  scrollToNewsSection();
 }
 
 function clearSearch() {
