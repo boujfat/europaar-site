@@ -440,7 +440,7 @@ header {
   margin-top: 24px;
   background:
     linear-gradient(0deg, rgba(5, 11, 29, 0.88) 8%, rgba(5, 11, 29, 0.35) 55%, rgba(5, 11, 29, 0.08) 100%),
-    url('zellige-unesco-2026.jpg') top center/cover no-repeat;
+    url('vox-abascal-2026.jpg') top center/cover no-repeat;
   display: flex;
   align-items: flex-end;
   padding: 24px 26px;
@@ -541,7 +541,12 @@ header {
   align-items: center;
 }
 
-.filter-select {
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-dropdown-btn {
   background: #0d1830;
   color: var(--white);
   border: 1px solid #3c4f70;
@@ -549,11 +554,98 @@ header {
   padding: 7px 12px;
   font-size: 12px;
   font-weight: 700;
-  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: right;
+  direction: rtl;
+  transition: 0.2s ease;
 }
 
-.filter-select:focus {
+.custom-dropdown-btn:hover,
+.custom-dropdown.open .custom-dropdown-btn {
   border-color: var(--light);
+  background: #132242;
+}
+
+.custom-dropdown-arrow {
+  font-size: 10px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.custom-dropdown.open .custom-dropdown-arrow {
+  transform: rotate(180deg);
+  color: var(--light);
+}
+
+.custom-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 215px;
+  background: #14213b;
+  border: 1px solid #3c4f70;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  z-index: 45;
+  display: none;
+  direction: rtl;
+  text-align: right;
+}
+
+.custom-dropdown.open .custom-dropdown-menu {
+  display: block;
+}
+
+.custom-dropdown-item {
+  width: 100%;
+  background: transparent;
+  color: var(--white);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: right;
+  transition: 0.15s ease;
+}
+
+.custom-dropdown-item:hover {
+  background: #1e3156;
+}
+
+.custom-dropdown-item.selected {
+  background: rgba(6, 69, 197, 0.28);
+  color: var(--light);
+}
+
+.custom-dropdown-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #6b7fa3;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.custom-dropdown-item.selected .custom-dropdown-radio {
+  border-color: var(--light);
+}
+
+.custom-dropdown-item.selected .custom-dropdown-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--light);
 }
 
 .reset-search-btn {
@@ -1187,12 +1279,12 @@ footer {
   </div>
 </header>
 
-<div class="breaking" onclick="openArticleByIndex(4)" style="cursor:pointer">
+<div class="breaking" onclick="openArticleByIndex(0)" style="cursor:pointer">
   <span class="breaking-badge">⚡ عاجل</span>
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span class="ticker-item">مونديال الناشئين تحت 17 عاماً: المغرب يضرب موعداً مع البرازيل في ثمن النهائي بعد فوزه على تشيلي (4-1) والسعودية تودع أمام بلجيكا!</span>
-      <span class="ticker-item" aria-hidden="true">مونديال الناشئين تحت 17 عاماً: المغرب يضرب موعداً مع البرازيل في ثمن النهائي بعد فوزه على تشيلي (4-1) والسعودية تودع أمام بلجيكا!</span>
+      <span class="ticker-item">جديد مفاوضات تشكيل حكومة إسبانيا: الحزب الشعبي و"فوكس" يتفقان على تقديم البرنامج الحكومي قبل توزيع الحقائب الوزارية في أجواء سرية!</span>
+      <span class="ticker-item" aria-hidden="true">جديد مفاوضات تشكيل حكومة إسبانيا: الحزب الشعبي و"فوكس" يتفقان على تقديم البرنامج الحكومي قبل توزيع الحقائب الوزارية في أجواء سرية!</span>
     </div>
   </div>
 </div>
@@ -1201,8 +1293,8 @@ footer {
 
   <section class="hero" id="heroSection" onclick="openArticleByIndex(0)">
     <div class="hero-content">
-      <span class="tag" id="heroCat">الهجرة والإقامة</span>
-      <h2 id="heroTitle">لمّ الشمل العائلي في ألمانيا وفرنسا: شروط السكن والدخل والوثائق خطوة بخطوة</h2>
+      <span class="tag" id="heroCat">السياسة والاقتصاد</span>
+      <h2 id="heroTitle">جديد مفاوضات تشكيل حكومة إسبانيا: "الشعبي" و"فوكس" يقدّمان البرنامج على الحقائب الوزارية</h2>
     </div>
   </section>
 
@@ -1211,21 +1303,21 @@ footer {
     <span>أخبار مختارة</span>
   </div>
   <div class="sidebox">
-    <div class="trend" onclick="openArticleByIndex(4)">
+    <div class="trend" onclick="openArticleByIndex(0)">
       <span class="number">1</span>
-      <p>المغرب يضرب موعداً مع البرازيل في ثمن نهائي مونديال الناشئين.. والسعودية تودع البطولة أمام بلجيكا</p>
+      <p>جديد مفاوضات تشكيل حكومة إسبانيا: "الشعبي" و"فوكس" يقدّمان البرنامج على الحقائب الوزارية</p>
     </div>
     <div class="trend" onclick="openArticleByIndex(5)">
       <span class="number">2</span>
+      <p>المغرب يضرب موعداً مع البرازيل في ثمن نهائي مونديال الناشئين.. والسعودية تودع البطولة أمام بلجيكا</p>
+    </div>
+    <div class="trend" onclick="openArticleByIndex(6)">
+      <span class="number">3</span>
       <p>بعد قفزته إلى 52 مقعداً في البرلمان.. حزب "فوكس" يضع ترحيل المهاجرين ضمن شروطه الأساسية لتشكيل الحكومة الإسبانية!</p>
     </div>
-    <div class="trend" onclick="openArticleByIndex(7)">
-      <span class="number">3</span>
-      <p>إسبانيا على أعتاب انتخابات الأحد 29 نونبر.. ملف الهجرة يشعل المناظرة التلفزيونية بين سانشيز وكولاو وأباسكال!</p>
-    </div>
-    <div class="trend" onclick="openArticleByIndex(8)">
+    <div class="trend" onclick="openArticleByIndex(1)">
       <span class="number">4</span>
-      <p>مناظرة ساخنة تشتعل قبيل انتخابات إسبانيا.. أباسكال يهاجم سانشيز بالورقة المغربية ويرفض التنظيم المشترك لمونديال 2030!</p>
+      <p>لمّ الشمل العائلي في ألمانيا وفرنسا: شروط السكن والدخل والوثائق خطوة بخطوة</p>
     </div>
   </div>
 
@@ -1236,20 +1328,61 @@ footer {
 
   <div class="search-toolbar" id="searchToolbar">
     <div class="filter-selects">
-      <select id="searchCatFilter" class="filter-select" aria-label="تصفية حسب التصنيف" onchange="handleSearchFilterChange()">
-        <option value="الكل">التصنيف: الكل</option>
-        <option value="الهجرة والإقامة">الهجرة والإقامة</option>
-        <option value="العمل">العمل</option>
-        <option value="السياسة والاقتصاد">السياسة والاقتصاد</option>
-        <option value="الرياضة">الرياضة</option>
-        <option value="المجتمع">المجتمع</option>
-      </select>
+      <div class="custom-dropdown" id="catDropdown">
+        <input type="hidden" id="searchCatFilter" value="الكل">
+        <button type="button" class="custom-dropdown-btn" onclick="toggleCustomDropdown('catDropdown', event)" aria-expanded="false">
+          <span id="catDropdownLabel">التصنيف: الكل</span>
+          <span class="custom-dropdown-arrow">▼</span>
+        </button>
+        <div class="custom-dropdown-menu" role="menu">
+          <button type="button" class="custom-dropdown-item selected" data-value="الكل" data-label="التصنيف: الكل" onclick="selectCustomOption('catDropdown', this)">
+            <span>التصنيف: الكل</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="الهجرة والإقامة" data-label="التصنيف: الهجرة والإقامة" onclick="selectCustomOption('catDropdown', this)">
+            <span>الهجرة والإقامة</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="العمل" data-label="التصنيف: العمل" onclick="selectCustomOption('catDropdown', this)">
+            <span>العمل</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="السياسة والاقتصاد" data-label="التصنيف: السياسة والاقتصاد" onclick="selectCustomOption('catDropdown', this)">
+            <span>السياسة والاقتصاد</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="الرياضة" data-label="التصنيف: الرياضة" onclick="selectCustomOption('catDropdown', this)">
+            <span>الرياضة</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="المجتمع" data-label="التصنيف: المجتمع" onclick="selectCustomOption('catDropdown', this)">
+            <span>المجتمع</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+        </div>
+      </div>
 
-      <select id="searchSortSelect" class="filter-select" aria-label="ترتيب النتائج" onchange="handleSearchFilterChange()">
-        <option value="relevance">⇅ الترتيب: ذات صلة / الأحدث</option>
-        <option value="newest">🕒 الأحدث أولاً</option>
-        <option value="oldest">⏳ الأقدم أولاً</option>
-      </select>
+      <div class="custom-dropdown" id="sortDropdown">
+        <input type="hidden" id="searchSortSelect" value="relevance">
+        <button type="button" class="custom-dropdown-btn" onclick="toggleCustomDropdown('sortDropdown', event)" aria-expanded="false">
+          <span id="sortDropdownLabel">⇅ الترتيب: ذات صلة / الأحدث</span>
+          <span class="custom-dropdown-arrow">▼</span>
+        </button>
+        <div class="custom-dropdown-menu" role="menu">
+          <button type="button" class="custom-dropdown-item selected" data-value="relevance" data-label="⇅ الترتيب: ذات صلة / الأحدث" onclick="selectCustomOption('sortDropdown', this)">
+            <span>⇅ الترتيب: ذات صلة / الأحدث</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="newest" data-label="🕒 الأحدث أولاً" onclick="selectCustomOption('sortDropdown', this)">
+            <span>🕒 الأحدث أولاً</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+          <button type="button" class="custom-dropdown-item" data-value="oldest" data-label="⏳ الأقدم أولاً" onclick="selectCustomOption('sortDropdown', this)">
+            <span>⏳ الأقدم أولاً</span>
+            <span class="custom-dropdown-radio"></span>
+          </button>
+        </div>
+      </div>
 
       <button type="button" class="reset-search-btn" onclick="clearSearch()">إلغاء البحث</button>
     </div>
@@ -1315,7 +1448,56 @@ footer {
 
 <script>
 const articles = [
-    {
+  {
+    slug: 'spain-pp-vox-government-formation-talks-program-priorities-2026',
+    cat: 'السياسة والاقتصاد',
+    title: 'جديد مفاوضات تشكيل حكومة إسبانيا: "الشعبي" و"فوكس" يقدّمان البرنامج على الحقائب الوزارية',
+    publishedAt: '2026-12-05T12:19:00',
+    desc: 'اتفق الحزب الشعبي الإسباني وحزب "فوكس" على إعطاء الأولوية لصياغة البرنامج الحكومي المشترك في أجواء سرية قبل مناقشة توزيع الحقائب الوزارية، مع التركيز على الضرائب، الإسكان، وتشديد سياسات الهجرة.',
+    sections: [
+      {
+        type: 'p',
+        text: 'حدد الحزب الشعبي الإسباني وحزب "فوكس" مجموعة من المحاور السياسية والاقتصادية المشتركة التي ستشكل أساس مفاوضاتهما لتشكيل الحكومة الإسبانية المقبلة، مع الاتفاق على إعطاء الأولوية لصياغة البرنامج الحكومي قبل الخوض في توزيع الحقائب الوزارية والمسؤوليات التنفيذية.'
+      },
+      {
+        type: 'h3',
+        text: 'سرية المفاوضات وضمان استقرار الولاية التشريعية'
+      },
+      {
+        type: 'p',
+        text: 'يتجه الطرفان إلى جعل المفاوضات محاطة بسرية تامة، تحت إشراف مباشر من زعيم الحزب الشعبي ألبرتو نونييث فييخو، ورئيس حزب "فوكس" سانتياغو أباسكال، بهدف التوصل إلى اتفاق يضمن استقرار الحكومة طوال ولاية تشريعية تمتد لأربع سنوات.'
+      },
+      {
+        type: 'h3',
+        text: 'أبرز محاور التقارب في البرنامج الحكومي'
+      },
+      {
+        type: 'p',
+        text: 'ترتكز نقاط التوافق الأولية بين الحزبين على حزمة من الأولويات الاقتصادية والاجتماعية والتنظيمية:'
+      },
+      {
+        type: 'ul',
+        items: [
+          'السياسة الضريبية والصناعة: خفض الضرائب وإعادة تحفيز التصنيع لدعم النشاط الاقتصادي.',
+          'القطاع الفلاحي: توجيه دعم إضافي للقطاع الفلاحي ومواكبة الفلاحين.',
+          'ملف الهجرة: اعتماد سياسات أكثر تشدداً في مجال الهجرة وضبط التدفقات الحدودية.',
+          'أزمة السكن: مراجعة الاعتمادات المخصصة للسكن وتشجيع بناء مليون وحدة سكنية جديدة.',
+          'الميزانيات السنوية: الالتزام بالمصادقة على قوانين المالية السنوية طيلة الولاية الحكومية كآلية أساسية لتنفيذ الإصلاحات المتفق عليها.'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'توزيع الحقائب رهين بنتائج الحوار'
+      },
+      {
+        type: 'p',
+        text: 'تبقى تفاصيل توزيع المسؤوليات والحقائب داخل الحكومة المقبلة مؤجلة ورهينة بما ستسفر عنه جولات التفاوض حول البرنامج المشترك، وسط ترقب واسع من الأوساط السياسية والجاليات المقيمة في إسبانيا لمآلات هذا التحالف وانعكاساته على الملفات الاقتصادية والاجتماعية.'
+      }
+    ],
+    img: 'vox-abascal-2026.jpg',
+    fallbackImg: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800'
+  },
+  {
     slug: 'family-reunification-germany-france-2026-requirements-guide',
     cat: 'الهجرة والإقامة',
     title: 'لمّ الشمل العائلي في ألمانيا وفرنسا: شروط السكن والدخل والوثائق خطوة بخطوة',
@@ -1389,7 +1571,7 @@ const articles = [
     img: 'family-reunification-germany-france-2026.jpg',
     fallbackImg: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800'
   },
-    {
+  {
     slug: 'renew-residence-card-spain-2026-documents-deadlines-guide',
     cat: 'الهجرة والإقامة',
     title: 'تجديد بطاقة الإقامة في إسبانيا 2026: الأوراق المطلوبة والمواعيد لتجنب الرفض',
@@ -2399,7 +2581,7 @@ const articles = [
       },
       {
         type: 'p',
-        text: 'في المهن المنظمة قانوناً، لا يُسمح بمزاولة العمل باسم المهنة إلا بعد الحصول على قرار اعتراف رسمي من الهيئة المختصة أو استكمال فترة تدريب تكميلية عند وجود فروق في المناهج. أما في المهن غير المنظمة — مثل البرمجة، الإدارة، التجارة، وبعض مجالات الخدمات — فيمكن التعاقد مباشرة مع صاحب العمل، لكن تقييم الشهادة الرسمي يظل مفيداً لإثبات المستوى الأكاديمي وتسهيل إجراءات التأشيرة.'
+        text: 'في المهن المنظمة قانوناً، لا يُسمح بمزاولة العمل باسم المهنة إلا بعد الحصول على قرار اعتراف رسمي من الهيئة المختصة أو استكمال فترة تدريب تكميلية عند وجود فروق في المناهج. أما في المهن غير المنظمة — مثل البرمجة، الإدارة، التجارة، وبعض مجالات الخدمات — فيمكن التعاقد مباشرة مع صاحب العمل، لكن تقييم الشهادة الرسمي يظل مفيداً لإثبات المستوى الأكاديميمي وتسهيل إجراءات التأشيرة.'
       },
       {
         type: 'h3',
@@ -2843,6 +3025,74 @@ let currentCategory = 'الكل';
 let activeArticle = null;
 let activeArticleIndex = -1;
 
+function toggleCustomDropdown(dropdownId, e) {
+  if (e) e.stopPropagation();
+  const target = document.getElementById(dropdownId);
+  if (!target) return;
+  const willOpen = !target.classList.contains('open');
+
+  document.querySelectorAll('.custom-dropdown.open').forEach(d => {
+    d.classList.remove('open');
+    const b = d.querySelector('.custom-dropdown-btn');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+
+  if (willOpen) {
+    target.classList.add('open');
+    const btn = target.querySelector('.custom-dropdown-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function selectCustomOption(dropdownId, itemBtn) {
+  const dropdown = document.getElementById(dropdownId);
+  if (!dropdown || !itemBtn) return;
+
+  const val = itemBtn.getAttribute('data-value');
+  const label = itemBtn.getAttribute('data-label');
+
+  dropdown.querySelectorAll('.custom-dropdown-item').forEach(btn => {
+    btn.classList.toggle('selected', btn === itemBtn);
+  });
+
+  const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+  if (hiddenInput) hiddenInput.value = val;
+
+  const labelSpan = dropdown.querySelector('.custom-dropdown-btn span:first-child');
+  if (labelSpan && label) labelSpan.textContent = label;
+
+  dropdown.classList.remove('open');
+  const triggerBtn = dropdown.querySelector('.custom-dropdown-btn');
+  if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+
+  handleSearchFilterChange();
+}
+
+function syncCustomDropdownValue(dropdownId, value) {
+  const dropdown = document.getElementById(dropdownId);
+  if (!dropdown) return;
+  const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+  if (hiddenInput) hiddenInput.value = value;
+
+  let matchedLabel = '';
+  dropdown.querySelectorAll('.custom-dropdown-item').forEach(btn => {
+    const isMatch = btn.getAttribute('data-value') === value;
+    btn.classList.toggle('selected', isMatch);
+    if (isMatch) matchedLabel = btn.getAttribute('data-label') || '';
+  });
+
+  const labelSpan = dropdown.querySelector('.custom-dropdown-btn span:first-child');
+  if (labelSpan && matchedLabel) labelSpan.textContent = matchedLabel;
+}
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.custom-dropdown.open').forEach(d => {
+    d.classList.remove('open');
+    const b = d.querySelector('.custom-dropdown-btn');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+});
+
 function scrollToNewsSection() {
   const newsEl = document.getElementById('news');
   const headerEl = document.getElementById('mainSiteHeader');
@@ -2879,10 +3129,8 @@ function goHome(e) {
   if (input) input.value = '';
   const clearBtn = document.getElementById('clearSearchBtn');
   if (clearBtn) clearBtn.classList.remove('visible');
-  const catFilter = document.getElementById('searchCatFilter');
-  if (catFilter) catFilter.value = 'الكل';
-  const sortSelect = document.getElementById('searchSortSelect');
-  if (sortSelect) sortSelect.value = 'relevance';
+  syncCustomDropdownValue('catDropdown', 'الكل');
+  syncCustomDropdownValue('sortDropdown', 'relevance');
   const allBtn = document.getElementById('allNewsBtn');
   filterNews('الكل', allBtn, false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3008,10 +3256,7 @@ function render(list) {
 
 function filterNews(cat, btn, shouldScroll = false) {
   currentCategory = cat;
-  const catFilterEl = document.getElementById('searchCatFilter');
-  if (catFilterEl) {
-    catFilterEl.value = cat;
-  }
+  syncCustomDropdownValue('catDropdown', cat);
   document.querySelectorAll('#nav button, #catBar button').forEach(b => {
     const isMatch = b.getAttribute('data-cat') === cat || (btn && b === btn);
     b.classList.toggle('active', Boolean(isMatch));
@@ -3067,8 +3312,7 @@ function clearSearch() {
   }
   const clearBtn = document.getElementById('clearSearchBtn');
   if (clearBtn) clearBtn.classList.remove('visible');
-  const sortEl = document.getElementById('searchSortSelect');
-  if (sortEl) sortEl.value = 'relevance';
+  syncCustomDropdownValue('sortDropdown', 'relevance');
   render(getFilteredArticles());
 }
 
