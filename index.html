@@ -404,13 +404,19 @@ header {
   }
 }
 
-/* شريط حالة الطقس الأوروبي */
+/* شريط حالة الطقس التفاعلي للدول والمدن */
 .weather-bar {
   background: linear-gradient(90deg, #0e1d3f 0%, #13254d 100%);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 12px 16px;
+  padding: 13px 16px;
   margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weather-top-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -454,6 +460,16 @@ header {
   color: #ffffff;
 }
 
+.weather-country-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(88, 203, 166, 0.14);
+  border: 1px solid rgba(88, 203, 166, 0.3);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
 .weather-temp {
   font-size: 16px;
   font-weight: 900;
@@ -466,7 +482,7 @@ header {
   font-weight: 700;
 }
 
-.weather-city-tabs {
+.weather-tabs-scroll {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -475,31 +491,71 @@ header {
   max-width: 100%;
 }
 
-.weather-city-tabs::-webkit-scrollbar {
+.weather-tabs-scroll::-webkit-scrollbar {
   display: none;
 }
 
-.weather-city-btn {
+.weather-country-btn {
   background: #172748;
   color: #dbe7ff;
   border: 1px solid #2e436c;
   border-radius: 999px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: 0.18s ease;
+}
+
+.weather-country-btn:hover {
+  border-color: var(--light);
+  color: #ffffff;
+}
+
+.weather-country-btn.active {
+  background: var(--blue);
+  border-color: var(--light);
+  color: #ffffff;
+}
+
+.weather-subcities-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(41, 56, 82, 0.85);
+}
+
+.weather-subcities-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.weather-city-btn {
+  background: #0b1428;
+  color: #cfe0ff;
+  border: 1px solid #2b3f63;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
   transition: 0.18s ease;
 }
 
 .weather-city-btn:hover {
-  border-color: var(--light);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
 .weather-city-btn.active {
-  background: var(--blue);
-  border-color: var(--light);
-  color: #ffffff;
+  background: rgba(88, 203, 166, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 800;
 }
 
 .container {
@@ -1282,9 +1338,13 @@ footer {
     gap: 8px;
   }
   .weather-bar {
-    padding: 10px 12px;
+    padding: 11px 12px;
     border-radius: 14px;
     margin-top: 14px;
+  }
+  .weather-country-btn {
+    font-size: 11.5px;
+    padding: 4px 10px;
   }
   .weather-city-btn {
     font-size: 11px;
@@ -1398,25 +1458,26 @@ footer {
 
 <main class="container">
 
-  <section class="weather-bar" id="weatherBar" aria-label="حالة الطقس في المدن الأوروبية">
-    <div class="weather-summary">
-      <div class="weather-icon-badge" id="weatherIcon">⛅</div>
-      <div class="weather-main-info">
-        <div class="weather-city-line">
-          <span class="weather-city-name" id="weatherCityTitle">برلين</span>
-          <span class="weather-temp" id="weatherTemp">--°</span>
+  <section class="weather-bar" id="weatherBar" aria-label="حالة الطقس حسب الدولة والمدينة">
+    <div class="weather-top-row">
+      <div class="weather-summary">
+        <div class="weather-icon-badge" id="weatherIcon">⛅</div>
+        <div class="weather-main-info">
+          <div class="weather-city-line">
+            <span class="weather-city-name" id="weatherCityTitle">الرباط</span>
+            <span class="weather-country-pill" id="weatherCountryTitle">المغرب</span>
+            <span class="weather-temp" id="weatherTemp">--°</span>
+          </div>
+          <div class="weather-desc" id="weatherDetails">جاري تحديث حالة الطقس...</div>
         </div>
-        <div class="weather-desc" id="weatherDetails">جاري تحديث حالة الطقس...</div>
       </div>
+
+      <div class="weather-tabs-scroll" id="weatherCountryTabs" aria-label="اختيار الدولة"></div>
     </div>
 
-    <div class="weather-city-tabs" id="weatherCityTabs">
-      <button type="button" class="weather-city-btn active" data-city="berlin" onclick="selectWeatherCity('berlin')">برلين</button>
-      <button type="button" class="weather-city-btn" data-city="paris" onclick="selectWeatherCity('paris')">باريس</button>
-      <button type="button" class="weather-city-btn" data-city="madrid" onclick="selectWeatherCity('madrid')">مدريد</button>
-      <button type="button" class="weather-city-btn" data-city="brussels" onclick="selectWeatherCity('brussels')">بروكسل</button>
-      <button type="button" class="weather-city-btn" data-city="amsterdam" onclick="selectWeatherCity('amsterdam')">أمستردام</button>
-      <button type="button" class="weather-city-btn" data-city="rome" onclick="selectWeatherCity('rome')">روما</button>
+    <div class="weather-subcities-row">
+      <span class="weather-subcities-label" id="weatherCitiesLabel">مدن المغرب:</span>
+      <div class="weather-tabs-scroll" id="weatherCityTabs" aria-label="اختيار المدينة"></div>
     </div>
   </section>
 
@@ -3042,16 +3103,91 @@ const infoPages = {
   }
 };
 
-const europeanCitiesWeather = {
-  berlin: { name: 'برلين', lat: 52.52, lon: 13.405 },
-  paris: { name: 'باريس', lat: 48.8566, lon: 2.3522 },
-  madrid: { name: 'مدريد', lat: 40.4168, lon: -3.7038 },
-  brussels: { name: 'بروكسل', lat: 50.8503, lon: 4.3517 },
-  amsterdam: { name: 'أمستردام', lat: 52.3676, lon: 4.9041 },
-  rome: { name: 'روما', lat: 41.9028, lon: 12.4964 }
+const countriesWeatherCatalog = {
+  morocco: {
+    name: 'المغرب',
+    cities: {
+      rabat: { name: 'الرباط', lat: 34.0209, lon: -6.8416 },
+      casablanca: { name: 'الدار البيضاء', lat: 33.5731, lon: -7.5898 },
+      tangier: { name: 'طنجة', lat: 35.7595, lon: -5.834 },
+      marrakech: { name: 'مراكش', lat: 31.6295, lon: -7.9811 },
+      fes: { name: 'فاس', lat: 34.0181, lon: -5.0078 },
+      agadir: { name: 'أكادير', lat: 30.4278, lon: -9.5981 }
+    }
+  },
+  algeria: {
+    name: 'الجزائر',
+    cities: {
+      algiers: { name: 'الجزائر العاصمة', lat: 36.7538, lon: 3.0588 },
+      oran: { name: 'وهران', lat: 35.6969, lon: -0.6331 },
+      constantine: { name: 'قسنطينة', lat: 36.365, lon: 6.6147 },
+      annaba: { name: 'عنابة', lat: 36.9, lon: 7.7667 },
+      setif: { name: 'سطيف', lat: 36.1911, lon: 5.4137 }
+    }
+  },
+  tunisia: {
+    name: 'تونس',
+    cities: {
+      tunis: { name: 'تونس العاصمة', lat: 36.8065, lon: 10.1815 },
+      sfax: { name: 'صفاقس', lat: 34.7406, lon: 10.7603 },
+      sousse: { name: 'سوسة', lat: 35.8256, lon: 10.6084 },
+      bizerte: { name: 'بنزرت', lat: 37.2744, lon: 9.8739 },
+      gabes: { name: 'قابس', lat: 33.8815, lon: 10.0982 }
+    }
+  },
+  germany: {
+    name: 'ألمانيا',
+    cities: {
+      berlin: { name: 'برلين', lat: 52.52, lon: 13.405 },
+      frankfurt: { name: 'فرانكفورت', lat: 50.1109, lon: 8.6821 },
+      munich: { name: 'ميونخ', lat: 48.1351, lon: 11.582 },
+      hamburg: { name: 'هامبورغ', lat: 53.5511, lon: 9.9937 },
+      cologne: { name: 'كولن', lat: 50.9375, lon: 6.9603 }
+    }
+  },
+  france: {
+    name: 'فرنسا',
+    cities: {
+      paris: { name: 'باريس', lat: 48.8566, lon: 2.3522 },
+      marseille: { name: 'مارسيليا', lat: 43.2965, lon: 5.3698 },
+      lyon: { name: 'ليون', lat: 45.764, lon: 4.8357 },
+      toulouse: { name: 'تولوز', lat: 43.6047, lon: 1.4442 },
+      lille: { name: 'ليل', lat: 50.6292, lon: 3.0573 }
+    }
+  },
+  spain: {
+    name: 'إسبانيا',
+    cities: {
+      madrid: { name: 'مدريد', lat: 40.4168, lon: -3.7038 },
+      barcelona: { name: 'برشلونة', lat: 41.3874, lon: 2.1686 },
+      valencia: { name: 'فالنسيا', lat: 39.4699, lon: -0.3763 },
+      seville: { name: 'إشبيلية', lat: 37.3891, lon: -5.9845 },
+      malaga: { name: 'مالقة', lat: 36.7213, lon: -4.4214 }
+    }
+  },
+  italy: {
+    name: 'إيطاليا',
+    cities: {
+      rome: { name: 'روما', lat: 41.9028, lon: 12.4964 },
+      milan: { name: 'ميلانو', lat: 45.4642, lon: 9.19 },
+      naples: { name: 'نابولي', lat: 40.8518, lon: 14.2681 },
+      turin: { name: 'تورينو', lat: 45.0703, lon: 7.6869 },
+      bologna: { name: 'بولونيا', lat: 44.4949, lon: 11.3426 }
+    }
+  },
+  sweden: {
+    name: 'السويد',
+    cities: {
+      stockholm: { name: 'ستوكهولم', lat: 59.3293, lon: 18.0686 },
+      gothenburg: { name: 'غوتنبرغ', lat: 57.7089, lon: 11.9746 },
+      malmo: { name: 'مالمو', lat: 55.605, lon: 13.0038 },
+      uppsala: { name: 'أوبسالا', lat: 59.8586, lon: 17.6389 }
+    }
+  }
 };
 
-let activeWeatherCityKey = 'berlin';
+let activeWeatherCountryKey = 'morocco';
+let activeWeatherCityKey = 'rabat';
 const weatherCache = {};
 
 function describeWeatherCode(code) {
@@ -3066,36 +3202,70 @@ function describeWeatherCode(code) {
   return { icon: '🌤️', label: 'طقس متقلب' };
 }
 
-function renderWeatherData(cityKey, data) {
-  const city = europeanCitiesWeather[cityKey];
-  if (!city || !data) return;
+function renderWeatherCountryTabs() {
+  const wrap = document.getElementById('weatherCountryTabs');
+  if (!wrap) return;
+  wrap.innerHTML = Object.keys(countriesWeatherCatalog).map(cKey => {
+    const country = countriesWeatherCatalog[cKey];
+    const activeCls = cKey === activeWeatherCountryKey ? 'active' : '';
+    return `<button type="button" class="weather-country-btn ${activeCls}" onclick="selectWeatherCountry('${cKey}')">${escapeHtml(country.name)}</button>`;
+  }).join('');
+}
+
+function renderWeatherCityTabs() {
+  const country = countriesWeatherCatalog[activeWeatherCountryKey];
+  const labelEl = document.getElementById('weatherCitiesLabel');
+  const wrap = document.getElementById('weatherCityTabs');
+  if (!country || !wrap) return;
+
+  if (labelEl) {
+    labelEl.textContent = `مدن ${country.name}:`;
+  }
+
+  wrap.innerHTML = Object.keys(country.cities).map(cityKey => {
+    const city = country.cities[cityKey];
+    const activeCls = cityKey === activeWeatherCityKey ? 'active' : '';
+    return `<button type="button" class="weather-city-btn ${activeCls}" onclick="selectWeatherCity('${cityKey}')">${escapeHtml(city.name)}</button>`;
+  }).join('');
+}
+
+function renderWeatherData(countryKey, cityKey, data) {
+  const country = countriesWeatherCatalog[countryKey];
+  const city = country && country.cities[cityKey];
+  if (!country || !city || !data) return;
 
   const info = describeWeatherCode(data.code);
   const iconEl = document.getElementById('weatherIcon');
   const titleEl = document.getElementById('weatherCityTitle');
+  const countryEl = document.getElementById('weatherCountryTitle');
   const tempEl = document.getElementById('weatherTemp');
   const detailsEl = document.getElementById('weatherDetails');
 
   if (iconEl) iconEl.textContent = info.icon;
   if (titleEl) titleEl.textContent = city.name;
+  if (countryEl) countryEl.textContent = country.name;
   if (tempEl) tempEl.textContent = `${Math.round(data.temp)}°`;
   if (detailsEl) {
     detailsEl.textContent = `${info.label} • رطوبة ${Math.round(data.humidity)}% • رياح ${Math.round(data.wind)} كم/س`;
   }
 }
 
-async function loadWeatherForCity(cityKey) {
-  const city = europeanCitiesWeather[cityKey];
-  if (!city) return;
+async function loadWeatherForSelection(countryKey, cityKey) {
+  const country = countriesWeatherCatalog[countryKey];
+  const city = country && country.cities[cityKey];
+  if (!country || !city) return;
 
-  if (weatherCache[cityKey]) {
-    renderWeatherData(cityKey, weatherCache[cityKey]);
+  const cacheKey = `${countryKey}:${cityKey}`;
+  if (weatherCache[cacheKey]) {
+    renderWeatherData(countryKey, cityKey, weatherCache[cacheKey]);
     return;
   }
 
-  const detailsEl = document.getElementById('weatherDetails');
   const titleEl = document.getElementById('weatherCityTitle');
+  const countryEl = document.getElementById('weatherCountryTitle');
+  const detailsEl = document.getElementById('weatherDetails');
   if (titleEl) titleEl.textContent = city.name;
+  if (countryEl) countryEl.textContent = country.name;
   if (detailsEl) detailsEl.textContent = 'جاري تحديث حالة الطقس...';
 
   try {
@@ -3112,24 +3282,39 @@ async function loadWeatherForCity(cityKey) {
       code: cur.weather_code,
       wind: cur.wind_speed_10m
     };
-    weatherCache[cityKey] = parsed;
-    if (activeWeatherCityKey === cityKey) {
-      renderWeatherData(cityKey, parsed);
+    weatherCache[cacheKey] = parsed;
+    if (activeWeatherCountryKey === countryKey && activeWeatherCityKey === cityKey) {
+      renderWeatherData(countryKey, cityKey, parsed);
     }
   } catch (_) {
-    if (activeWeatherCityKey === cityKey && detailsEl) {
+    if (activeWeatherCountryKey === countryKey && activeWeatherCityKey === cityKey && detailsEl) {
       detailsEl.textContent = 'البيانات الجوية غير متاحة مؤقتاً';
     }
   }
 }
 
+function selectWeatherCountry(countryKey) {
+  const country = countriesWeatherCatalog[countryKey];
+  if (!country) return;
+  activeWeatherCountryKey = countryKey;
+  activeWeatherCityKey = Object.keys(country.cities)[0];
+  renderWeatherCountryTabs();
+  renderWeatherCityTabs();
+  loadWeatherForSelection(activeWeatherCountryKey, activeWeatherCityKey);
+}
+
 function selectWeatherCity(cityKey) {
-  if (!europeanCitiesWeather[cityKey]) return;
+  const country = countriesWeatherCatalog[activeWeatherCountryKey];
+  if (!country || !country.cities[cityKey]) return;
   activeWeatherCityKey = cityKey;
-  document.querySelectorAll('#weatherCityTabs .weather-city-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-city') === cityKey);
-  });
-  loadWeatherForCity(cityKey);
+  renderWeatherCityTabs();
+  loadWeatherForSelection(activeWeatherCountryKey, activeWeatherCityKey);
+}
+
+function initWeatherWidget() {
+  renderWeatherCountryTabs();
+  renderWeatherCityTabs();
+  loadWeatherForSelection(activeWeatherCountryKey, activeWeatherCityKey);
 }
 
 function normalizeArabic(text) {
@@ -3829,7 +4014,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 renderHero();
 render(articles);
 openArticleBySlugFromUrl();
-loadWeatherForCity(activeWeatherCityKey);
+initWeatherWidget();
 </script>
 </body>
 </html>
