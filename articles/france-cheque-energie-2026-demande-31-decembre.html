@@ -56,10 +56,13 @@ header {
   background: #0b1633;
   border-bottom: 1px solid var(--border);
   padding: 14px 5%;
+}
+.header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-bottom: 10px;
 }
 .brand {
   text-decoration: none;
@@ -68,15 +71,18 @@ header {
   font-weight: 900;
 }
 .brand span { color: var(--light); }
-.back-home {
-  background: var(--blue);
-  color: #fff;
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.nav-links a {
+  color: #dbe7ff;
   text-decoration: none;
-  padding: 7px 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
+.nav-links a:hover { color: var(--light); }
 .container {
   width: 92%;
   max-width: 820px;
@@ -175,6 +181,58 @@ header {
   font-size: 13.5px;
   cursor: pointer;
 }
+.related-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.related-heading {
+  color: var(--light);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+.related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.related-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #101b33;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  text-decoration: none;
+  color: var(--white);
+  transition: border-color 0.2s;
+}
+.related-item:hover { border-color: var(--light); }
+.related-info { flex: 1; }
+.related-cat {
+  display: block;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+.related-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #f0f4ff;
+}
+.related-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
 footer {
   padding: 28px 5%;
   text-align: center;
@@ -191,13 +249,10 @@ footer {
   margin: 12px 0;
 }
 .footer-links a {
-  background: #1b2942;
   color: #dbe7ff;
   text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 9px;
-  font-size: 12px;
+  padding: 4px 10px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 </style>
@@ -205,8 +260,16 @@ footer {
 <body>
 
 <header>
-  <a href="../index.html" class="brand">أوروبا <span>بالعربية</span></a>
-  <a href="../index.html" class="back-home">← الرئيسية</a>
+  <div class="header-top">
+    <a href="../index.html" class="brand">أوروبا <span>بالعربية</span></a>
+  </div>
+  <nav class="nav-links">
+    <a href="../index.html">الرئيسية</a>
+    <a href="../index.html?cat=الهجرة والإقامة">الهجرة والإقامة</a>
+    <a href="../index.html?cat=العمل">العمل</a>
+    <a href="../index.html?cat=السياسة والاقتصاد">السياسة والاقتصاد</a>
+    <a href="../index.html?cat=الرياضة">الرياضة</a>
+  </nav>
 </header>
 
 <main class="container">
@@ -249,13 +312,43 @@ footer {
       <div class="share-row">
         <button class="share-btn" type="button" onclick="sharePage()">مشاركة الخبر</button>
       </div>
+
+      <section class="related-section">
+        <h2 class="related-heading">📌 أخبار ومواضيع ذات صلة</h2>
+        <div class="related-list">
+          <a class="related-item" href="france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html">
+            <div class="related-info">
+              <span class="related-cat">الهجرة والإقامة</span>
+              <span class="related-title">في فرنسا.. يوم 31 ديسمبر ينتهي قانون تسوية العمال بلا أوراق في المهن التي تعاني من نقص</span>
+            </div>
+            <img class="related-thumb" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=200" alt="تسوية العمال في فرنسا">
+          </a>
+
+          <a class="related-item" href="family-reunification-germany-france-2026-requirements-guide.html">
+            <div class="related-info">
+              <span class="related-cat">الهجرة والإقامة</span>
+              <span class="related-title">شروط التجمع العائلي في ألمانيا وفرنسا 2026: الدخل، السكن، والوثائق المطلوبة</span>
+            </div>
+            <img class="related-thumb" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=200" alt="التجمع العائلي في فرنسا وألمانيا">
+          </a>
+
+          <a class="related-item" href="trump-macron-le-pen-france-2027-election-immigration-debate.html">
+            <div class="related-info">
+              <span class="related-cat">السياسة والاقتصاد</span>
+              <span class="related-title">ترامب ينتقد فرنسا في ملف الهجرة، وماكرون يدعوه لعدم التدخل في انتخابات 2027</span>
+            </div>
+            <img class="related-thumb" src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=200" alt="الانتخابات الفرنسية">
+          </a>
+        </div>
+      </section>
     </div>
   </article>
 </main>
 
 <footer>
-  <div>أوروبا بالعربية | أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد في أوروبا.</div>
+  <div>أوروبا بالعربية — أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد في أوروبا.</div>
   <div class="footer-links">
+    <a href="../index.html">الرئيسية</a>
     <a href="../about.html">من نحن</a>
     <a href="../privacy.html">سياسة الخصوصية</a>
     <a href="../contact.html">اتصل بنا</a>
