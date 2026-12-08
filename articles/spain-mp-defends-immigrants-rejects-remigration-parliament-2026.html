@@ -16,10 +16,11 @@
 <link rel="icon" type="image/jpeg" href="../logo.jpg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
 :root {
   --bg: #080f25;
   --card: #14213b;
-  --card-soft: #182747;
+  --card-hover: #182747;
   --blue: #0645c5;
   --light: #62a5ff;
   --white: #f5f7ff;
@@ -27,7 +28,9 @@
   --border: #293852;
   --accent: #58cba6;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -35,13 +38,20 @@ body {
   font-family: 'Cairo', sans-serif;
   line-height: 1.85;
 }
+
+button, a { font-family: inherit; }
+
 header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   background: #0b1633;
   border-bottom: 1px solid var(--border);
   padding: 12px 5%;
 }
+
 .header-inner {
-  max-width: 900px;
+  max-width: 820px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -49,13 +59,16 @@ header {
   justify-content: space-between;
   gap: 12px;
 }
+
 .brand {
   text-decoration: none;
   color: #ffffff;
   font-size: 20px;
   font-weight: 900;
 }
+
 .brand span { color: var(--light); }
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -63,87 +76,255 @@ nav {
   font-size: 13px;
   font-weight: 700;
 }
+
 nav a {
   color: #dbe7ff;
   text-decoration: none;
 }
+
 nav a:hover { color: var(--light); }
+
 main {
-  max-width: 900px;
+  max-width: 820px;
   margin: 24px auto;
   padding: 0 16px;
 }
-article {
+
+.article-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 24px;
+  overflow: hidden;
 }
-.cat-badge {
-  display: inline-block;
-  background: rgba(88, 203, 166, 0.14);
+
+.article-hero-img {
+  width: 100%;
+  max-height: 400px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.article-body {
+  padding: 22px 22px 26px;
+}
+
+.article-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.category {
   color: var(--accent);
-  border: 1px solid rgba(88, 203, 166, 0.3);
-  border-radius: 999px;
-  padding: 4px 12px;
   font-size: 12px;
   font-weight: 800;
 }
-h1 {
-  margin: 12px 0 8px;
-  font-size: clamp(20px, 3.2vw, 28px);
-  line-height: 1.45;
+
+.back-home-btn {
+  background: #21334f;
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.back-home-btn:hover { background: var(--blue); }
+
+h1.article-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 3.2vw, 26px);
+  line-height: 1.5;
   font-weight: 900;
 }
-.meta {
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(41, 56, 82, 0.8);
+  font-size: 12px;
   color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 18px;
 }
-.hero-img {
-  width: 100%;
-  max-height: 440px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  margin-bottom: 20px;
-  display: block;
-}
-h2 {
+
+.read-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(98, 165, 255, 0.12);
   color: var(--light);
-  font-size: 18px;
+  border: 1px solid rgba(98, 165, 255, 0.25);
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.article-text {
+  color: #dce5f7;
+  font-size: 15px;
+  line-height: 1.95;
+  margin: 0 0 20px;
+}
+
+.article-text p { margin: 0 0 14px; }
+
+.article-text h2 {
+  color: var(--light);
+  font-size: 17px;
   font-weight: 800;
-  margin: 22px 0 10px;
+  margin: 20px 0 8px;
   padding-right: 10px;
   border-right: 3px solid var(--accent);
 }
-p {
-  margin: 0 0 14px;
-  color: #e6eeff;
-  font-size: 15px;
-}
-ul {
+
+.article-text ul {
   margin: 0 0 16px;
   padding-right: 22px;
+}
+
+.article-text li {
+  margin-bottom: 7px;
   color: #e6eeff;
 }
-ul li { margin-bottom: 8px; }
-.related {
-  margin-top: 28px;
-  background: var(--card-soft);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.related h2 { margin-top: 0; }
-.related ul { margin-bottom: 0; }
-.related a {
-  color: var(--light);
-  text-decoration: none;
+
+.share-btn {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
   font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
 }
-.related a:hover { text-decoration: underline; }
+
+.share-btn:hover { background: #0854ed; }
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-btn {
+  background: #101b34;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--white);
+  text-decoration: none;
+  text-align: right;
+  transition: 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-btn:hover {
+  border-color: var(--light);
+  background: var(--card-hover);
+}
+
+.nav-btn span {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.nav-btn strong {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-box {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.related-box h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--light);
+}
+
+.related-list {
+  display: grid;
+  gap: 10px;
+}
+
+.related-item {
+  background: #101b34;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--white);
+  transition: 0.2s ease;
+}
+
+.related-item:hover {
+  border-color: var(--light);
+  background: var(--card-hover);
+}
+
+.related-item img {
+  width: 64px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.related-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.related-item-cat {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 800;
+  display: block;
+}
+
+.related-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 2px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 footer {
   margin-top: 36px;
   background: #101a32;
@@ -153,13 +334,20 @@ footer {
   color: var(--muted);
   font-size: 13px;
 }
+
 footer a {
   color: #dbe7ff;
   text-decoration: none;
   margin: 0 10px;
   font-weight: 700;
 }
+
 footer a:hover { color: var(--light); }
+
+@media (max-width: 600px) {
+  .article-body { padding: 18px 16px 22px; }
+  .nav-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -177,37 +365,47 @@ footer a:hover { color: var(--light); }
 </header>
 
 <main>
-  <article>
-    <span class="cat-badge">السياسة والاقتصاد</span>
-    <h1>«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين وتنتقد «إعادة الهجرة»!</h1>
-    <div class="meta">نُشر: 5 ديسمبر 2026 • أوروبا بالعربية</div>
+  <article class="article-card">
+    <img class="article-hero-img" src="../spain-mp-remigration-debate-2026.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800'" alt="«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين">
 
-    <img class="hero-img" src="../spain-mp-remigration-debate-2026.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800'" alt="«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين">
+    <div class="article-body">
+      <div class="article-top">
+        <span class="category">السياسة والاقتصاد</span>
+        <a href="https://europaarabi.com/" class="back-home-btn">← الرئيسية</a>
+      </div>
 
-    <p>أثار مقطع مصور متداول على مواقع التواصل الاجتماعي تفاعلاً واسعاً في الأوساط السياسية والإعلامية وبين أبناء الجاليات المقيمة في إسبانيا، بعدما ظهرت نائبة داخل البرلمان الإسباني وهي تتصدى لخطاب اليمين المتطرف حول الهجرة بعبارة حاسمة: «لن تُرحّلوا أحداً»، منتقدةً بشدة طرح ما يُسمّى بـ«إعادة الهجرة» ومؤكدةً الدفاع عن حقوق المهاجرين ومكانتهم داخل المجتمع.</p>
+      <h1 class="article-title">«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين وتنتقد «إعادة الهجرة»!</h1>
 
-    <h2>خلفيات الجدل داخل البرلمان الإسباني</h2>
-    <p>يأتي تداول هذا المقطع، بحسب ما أوردته منصة «لغربة»، في سياق سياسي شديد الحساسية تعيشه إسبانيا عقب الانتخابات التشريعية المبكرة التي أفرزت صعود اليمين واليمين المتطرف وتغيّراً في موازين القوى داخل مجلس النواب.</p>
-    <p>وتتزامن هذه المواجهة البرلمانية مع احتدام النقاش حول مفاوضات تشكيل الحكومة المقبلة، التي يضع فيها حزب «فوكس» ملفات تشديد الهجرة، ومفهوم «إعادة الهجرة»، ومبدأ «الأولوية الوطنية» في صدارة شروطه التفاوضية مع الحزب الشعبي.</p>
+      <div class="meta-row">
+        <span>🕒 نُشر: 5 ديسمبر 2026</span>
+        <span class="read-time-badge">⏱️ 2 دقائق قراءة</span>
+      </div>
 
-    <h2>انقسام سياسي واجتماعي حول مستقبل الهجرة</h2>
-    <ul>
-      <li>موقف التيارات المدافعة عن حقوق المهاجرين: تشدد القوى اليسارية والتقدمية داخل البرلمان على أن خطاب الترحيل الجماعي أو «إعادة الهجرة» يتعارض مع المبادئ الدستورية والحقوقية، ويتجاهل الدور الحيوي للمهاجرين في دعم الاقتصاد الإسباني وصناديق الضمان الاجتماعي.</li>
-      <li>موقف اليمين المتطرف: يدفع حزب «فوكس» نحو تشديد ضوابط الإقامة والحدود، وحصر بعض المساعدات الاجتماعية في المواطنين الإسبان، وتوسيع إجراءات الترحيل ضمن برنامجه التفاوضي.</li>
-      <li>أهمية اليد العاملة الأجنبية: تشير تقارير اقتصادية وقطاعية في إسبانيا إلى اعتماد قطاعات أساسية مثل الفلاحة، البناء، السياحة، والخدمات على اليد العاملة الأجنبية لسد الخصاص الديمغرافي والمهني.</li>
-    </ul>
+      <div class="article-text">
+        <p>أثار مقطع مصور متداول على مواقع التواصل الاجتماعي تفاعلاً واسعاً في الأوساط السياسية والإعلامية وبين أبناء الجاليات المقيمة في إسبانيا، بعدما ظهرت نائبة داخل البرلمان الإسباني وهي تتصدى لخطاب اليمين المتطرف حول الهجرة بعبارة حاسمة: «لن تُرحّلوا أحداً»، منتقدةً بشدة طرح ما يُسمّى بـ«إعادة الهجرة» ومؤكدةً الدفاع عن حقوق المهاجرين ومكانتهم داخل المجتمع.</p>
 
-    <h2>انعكاسات النقاش على الجاليات المقيمة</h2>
-    <p>تتابع الجاليات العربية والمغاربية المقيمة في إسبانيا هذه السجالات البرلمانية باهتمام وترقب، في ظل التباين الحاد بين الخطاب السياسي المتشدد الذي يطرحه اليمين المتطرف وبين الضمانات الدستورية والقوانين الأوروبية التي تحكم حقوق الإقامة والعمل والاندماج في البلاد.</p>
+        <h2>خلفيات الجدل داخل البرلمان الإسباني</h2>
+        <p>يأتي تداول هذا المقطع، بحسب ما أوردته منصة «لغربة»، في سياق سياسي شديد الحساسية تعيشه إسبانيا عقب الانتخابات التشريعية المبكرة التي أفرزت صعود اليمين واليمين المتطرف وتغيّراً في موازين القوى داخل مجلس النواب.</p>
+        <p>وتتزامن هذه المواجهة البرلمانية مع احتدام النقاش حول مفاوضات تشكيل الحكومة المقبلة، التي يضع فيها حزب «فوكس» ملفات تشديد الهجرة، ومفهوم «إعادة الهجرة»، ومبدأ «الأولوية الوطنية» في صدارة شروطه التفاوضية مع الحزب الشعبي.</p>
 
-    <section class="related" aria-label="أخبار ذات صلة">
-      <h2>أخبار ومواضيع ذات صلة</h2>
-      <ul>
-        <li><a href="https://europaarabi.com/articles/real-betis-atletico-madrid-6-5.html">في مباراة مجنونة شهدت 11 هدفاً.. الزلزولي يقود ريال بيتيس لفوز مثير على أتلتيكو مدريد (6-5)</a></li>
-        <li><a href="https://europaarabi.com/articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html">في فرنسا.. يوم 31 ديسمبر ينتهي قانون تسوية العمال بلا أوراق في المهن التي تعاني نقصاً</a></li>
-        <li><a href="https://europaarabi.com/articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html">سان سيباستيان الإسبانية تعلن انسحابها الرسمي من استضافة مباريات مونديال 2030</a></li>
-      </ul>
-    </section>
+        <h2>انقسام سياسي واجتماعي حول مستقبل الهجرة</h2>
+        <ul>
+          <li>موقف التيارات المدافعة عن حقوق المهاجرين: تشدد القوى اليسارية والتقدمية داخل البرلمان على أن خطاب الترحيل الجماعي أو «إعادة الهجرة» يتعارض مع المبادئ الدستورية والحقوقية، ويتجاهل الدور الحيوي للمهاجرين في دعم الاقتصاد الإسباني وصناديق الضمان الاجتماعي.</li>
+          <li>موقف اليمين المتطرف: يدفع حزب «فوكس» نحو تشديد ضوابط الإقامة والحدود، وحصر بعض المساعدات الاجتماعية في المواطنين الإسبان، وتوسيع إجراءات الترحيل ضمن برنامجه التفاوضي.</li>
+          <li>أهمية اليد العاملة الأجنبية: تشير تقارير اقتصادية وقطاعية في إسبانيا إلى اعتماد قطاعات أساسية مثل الفلاحة، البناء، السياحة، والخدمات على اليد العاملة الأجنبية لسد الخصاص الديمغرافي والمهني.</li>
+        </ul>
+
+        <h2>انعكاسات النقاش على الجاليات المقيمة</h2>
+        <p>تتابع الجاليات العربية والمغاربية المقيمة في إسبانيا هذه السجالات البرلمانية باهتمام وترقب، في ظل التباين الحاد بين الخطاب السياسي المتشدد الذي يطرحه اليمين المتطرف وبين الضمانات الدستورية والقوانين الأوروبية التي تحكم حقوق الإقامة والعمل والاندماج في البلاد.</p>
+      </div>
+
+      <div class="article-actions">
+        <button type="button" class="share-btn" onclick="shareArticle()">مشاركة الخبر</button>
+      </div>
+
+      <div class="nav-grid" id="articleNav"></div>
+      <div class="related-box" id="relatedBox"></div>
+    </div>
   </article>
 </main>
 
@@ -221,5 +419,77 @@ footer a:hover { color: var(--light); }
   </div>
   <div>جميع الحقوق محفوظة © 2026 أوروبا بالعربية</div>
 </footer>
+
+<script>
+const siteArticles = [
+  {
+    url: 'https://europaarabi.com/articles/real-betis-atletico-madrid-6-5.html',
+    cat: 'الرياضة',
+    title: 'في مباراة مجنونة شهدت 11 هدفاً.. الزلزولي يقود ريال بيتيس لفوز مثير على أتلتيكو مدريد (6-5) في الوقت بدل الضائع',
+    img: '../real-betis-atletico-madrid-6-5-ezzalzouli.webp'
+  },
+  {
+    url: 'https://europaarabi.com/articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
+    cat: 'الهجرة والإقامة',
+    title: 'في فرنسا.. يوم 31 ديسمبر ينتهي قانون تسوية العمال بلا أوراق في المهن التي تعاني نقصاً',
+    img: '../france-regularization-workers.webp'
+  },
+  {
+    url: 'https://europaarabi.com/articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
+    cat: 'الرياضة',
+    title: 'سان سيباستيان الإسبانية تعلن انسحابها الرسمي من استضافة مباريات مونديال 2030 بسبب تكاليف تتجاوز 36 مليون يورو وشروط «فيفا»!',
+    img: '../san-sebastian-world-cup-2030-withdrawal.webp'
+  },
+  {
+    url: 'https://europaarabi.com/articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
+    cat: 'السياسة والاقتصاد',
+    title: '«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين وتنتقد «إعادة الهجرة»!',
+    img: '../spain-mp-remigration-debate-2026.jpg'
+  }
+];
+
+const currentPath = window.location.pathname;
+const currentIndex = siteArticles.findIndex(a => a.url.endsWith(currentPath));
+
+const navEl = document.getElementById('articleNav');
+if (navEl && currentIndex !== -1) {
+  const prevItem = currentIndex > 0 ? siteArticles[currentIndex - 1] : null;
+  const nextItem = currentIndex < siteArticles.length - 1 ? siteArticles[currentIndex + 1] : null;
+  navEl.innerHTML =
+    (prevItem ? `<a class="nav-btn" href="${prevItem.url}"><span>→ الخبر الأحدث</span><strong>${prevItem.title}</strong></a>` : '<div></div>') +
+    (nextItem ? `<a class="nav-btn" href="${nextItem.url}"><span>الخبر السابق ←</span><strong>${nextItem.title}</strong></a>` : '<div></div>');
+}
+
+const relEl = document.getElementById('relatedBox');
+if (relEl) {
+  const others = siteArticles.filter((_, i) => i !== currentIndex).slice(0, 3);
+  relEl.innerHTML = `
+    <h3>📌 أخبار ومواضيع ذات صلة</h3>
+    <div class="related-list">
+      ${others.map(item => `
+        <a class="related-item" href="${item.url}">
+          <img src="${item.img}" alt="${item.title}" loading="lazy">
+          <div class="related-item-info">
+            <span class="related-item-cat">${item.cat}</span>
+            <p class="related-item-title">${item.title}</p>
+          </div>
+        </a>
+      `).join('')}
+    </div>
+  `;
+}
+
+async function shareArticle() {
+  const title = document.title;
+  const url = window.location.href;
+  if (navigator.share) {
+    try { await navigator.share({ title, url }); return; } catch (_) {}
+  }
+  if (navigator.clipboard) {
+    try { await navigator.clipboard.writeText(`${title}\n${url}`); alert('تم نسخ رابط الخبر وعنوانه.'); return; } catch (_) {}
+  }
+  prompt('انسخ رابط الخبر:', url);
+}
+</script>
 </body>
 </html>
