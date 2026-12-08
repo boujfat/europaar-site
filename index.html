@@ -1639,6 +1639,32 @@ footer {
 <script>
 const articles = [
     {
+    slug: 'caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026',
+    cat: 'الرياضة',
+    title: 'إغلاق باب الترشح لاستضافة نسخ كأس أمم إفريقيا 2028 و2031 و2033.. غياب المغرب والجزائر عن السباق القاري',
+    publishedAt: '2026-12-08T21:00:00',
+    desc: 'أغلق الاتحاد الإفريقي لكرة القدم «كاف» رسمياً المهلة النهائية لإيداع ملفات الترشح لاستضافة نسخ كأس أمم إفريقيا 2028 و2031 و2033 وسط غياب المغرب والجزائر عن السباق القاري.',
+    sections: [
+      {
+        type: 'p',
+        text: 'أغلق الاتحاد الإفريقي لكرة القدم «كاف» رسمياً، اليوم الثلاثاء 8 ديسمبر 2026، المهلة النهائية لإيداع الملفات الكاملة للترشح لاستضافة النسخ الثلاث المقبلة من بطولة كأس أمم إفريقيا المقررة أعوام 2028 و2031 و2033، وسط غياب المغرب والجزائر عن تقديم ملفات رسمية.'
+      },
+      {
+        type: 'h3',
+        text: 'موقف المغرب والجزائر وأبرز الملفات المرشحة'
+      },
+      {
+        type: 'ul',
+        items: [
+          'يركز المغرب على التحضيرات لاستضافة كأس العالم 2030 بعد تنظيمه نسخة كان 2025، فيما أكدت تقارير متطابقة عدم ترشح الجزائر لأي من النسخ الثلاث المقبلة.',
+          'تتنافس إثيوبيا وملف مشترك في جنوب القارة الإفريقية على نسخة 2028، مع تحرك ليبيا لاحتضان إحدى نسختي 2031 أو 2033.'
+        ]
+      }
+    ],
+    img: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800',
+    fallbackImg: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800'
+  },
+    {
     slug: 'exchange-driving-license-france-spain-2026-guide',
     cat: 'الهجرة والإقامة',
     title: 'دليلك العملي لتبادل رخصة السياقة المغربية والتونسية والجزائرية في فرنسا وإسبانيا: الشروط والآجال القانونية',
@@ -4102,38 +4128,39 @@ function renderRelatedArticles(item, index) {
   
 function getStandaloneArticleUrl(index) {
   const standaloneMap = {
-    0: 'articles/exchange-driving-license-france-spain-2026-guide.html',
-    1: 'articles/france-cheque-energie-2026-demande-31-decembre.html',
-    2: 'articles/trump-macron-le-pen-france-2027-election-immigration-debate.html',
-    3: 'articles/real-betis-atletico-madrid-6-5.html',
-    4: 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
-    5: 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
-    6: 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
-    7: 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
-    8: 'articles/family-reunification-germany-france-2026-requirements-guide.html',
-    9: 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
-    10: 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html',
-    11: 'articles/europe-labor-market-demand-technical-logistics-skills-2026.html',
-    12: 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html',
-    13: 'articles/vox-52-seats-spain-government-negotiations-immigration-2026.html',
-    14: 'articles/seasonal-wages-europe-2026.html',
-    15: 'articles/spain-elections-nov-29-immigration-debate-2026.html',
-    16: 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html',
-    17: 'articles/europe-energy-market-green-transition-industry-2026.html',
-    18: 'articles/europe-job-seeker-visa-requirements-guide-2026.html',
-    19: 'articles/freelance-remote-work-europe-taxes-insurance-2026.html',
-    20: 'articles/housing-rent-major-european-cities-contracts-rights-2026.html',
-    21: 'articles/european-football-winter-transfers-financial-fair-play-2026.html',
-    22: 'articles/germany-recruiting-professional-drivers-technicians-2026.html',
-    23: 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html',
-    24: 'articles/spain-immigration-law-reforms-residency-work-permits-2026.html',
-    25: 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html',
-    26: 'articles/digital-transformation-european-administration-digital-id-2026.html',
-    27: 'articles/degree-recognition-vocational-training-europe-guide-2026.html',
-    28: 'articles/uefa-champions-league-arab-stars-decisive-stage-2026.html',
-    29: 'articles/tips-learn-host-country-language-europe-integration-2026.html',
-    30: 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
-    31: 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
+    0: 'articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html',
+    1: 'articles/exchange-driving-license-france-spain-2026-guide.html',
+    2: 'articles/france-cheque-energie-2026-demande-31-decembre.html',
+    3: 'articles/trump-macron-le-pen-france-2027-election-immigration-debate.html',
+    4: 'articles/real-betis-atletico-madrid-6-5.html',
+    5: 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
+    6: 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
+    7: 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
+    8: 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
+    9: 'articles/family-reunification-germany-france-2026-requirements-guide.html',
+    10: 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
+    11: 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html',
+    12: 'articles/europe-labor-market-demand-technical-logistics-skills-2026.html',
+    13: 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html',
+    14: 'articles/vox-52-seats-spain-government-negotiations-immigration-2026.html',
+    15: 'articles/seasonal-wages-europe-2026.html',
+    16: 'articles/spain-elections-nov-29-immigration-debate-2026.html',
+    17: 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html',
+    18: 'articles/europe-energy-market-green-transition-industry-2026.html',
+    19: 'articles/europe-job-seeker-visa-requirements-guide-2026.html',
+    20: 'articles/freelance-remote-work-europe-taxes-insurance-2026.html',
+    21: 'articles/housing-rent-major-european-cities-contracts-rights-2026.html',
+    22: 'articles/european-football-winter-transfers-financial-fair-play-2026.html',
+    23: 'articles/germany-recruiting-professional-drivers-technicians-2026.html',
+    24: 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html',
+    25: 'articles/spain-immigration-law-reforms-residency-work-permits-2026.html',
+    26: 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html',
+    27: 'articles/digital-transformation-european-administration-digital-id-2026.html',
+    28: 'articles/degree-recognition-vocational-training-europe-guide-2026.html',
+    29: 'articles/uefa-champions-league-arab-stars-decisive-stage-2026.html',
+    30: 'articles/tips-learn-host-country-language-europe-integration-2026.html',
+    31: 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
+    32: 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
   };
   return standaloneMap[index] || null;
 }
