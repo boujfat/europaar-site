@@ -1,33 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- الصفحة الرئيسية والصفحات التعريفية -->
   <url>
     <loc>https://europaarabi.com/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>hourly</changefreq>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/?article=real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://europaarabi.com/about.html</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/privacy.html</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/contact.html</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- المقالات المستقلة -->
+  <url>
+    <loc>https://europaarabi.com/articles/trump-macron-le-pen-france-2027-election-immigration-debate.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/share/real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://europaarabi.com/articles/real-betis-atletico-madrid-6-5.html</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/?article=france-december-31-regularization-undocumented-workers-shortage-jobs-2026</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://europaarabi.com/articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html</loc>
+    <lastmod>2026-04-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/share/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://europaarabi.com/articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html</loc>
+    <lastmod>2026-04-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html</loc>
+    <lastmod>2026-04-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/family-reunification-germany-france-2026-requirements-guide.html</loc>
+    <lastmod>2026-04-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/renew-residence-card-spain-2026-documents-deadlines-guide.html</loc>
+    <lastmod>2026-04-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html</loc>
+    <lastmod>2026-04-17</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
