@@ -56,24 +56,19 @@ h1.article-title { margin: 0 0 10px; font-size: clamp(20px, 3.2vw, 26px); line-h
 .article-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .share-btn { background: var(--blue); color: #fff; border: 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .share-btn:hover { background: #0854ed; }
-.nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
-.nav-btn { background: #101b34; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--white); text-decoration: none; text-align: right; transition: 0.2s ease; display: flex; flex-direction: column; gap: 4px; }
-.nav-btn:hover { border-color: var(--light); background: var(--card-hover); }
-.nav-btn span { font-size: 11px; color: var(--accent); font-weight: 800; }
-.nav-btn strong { font-size: 12px; line-height: 1.5; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.related-box { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
-.related-box h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--light); }
+.related-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+.related-heading { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--light); }
 .related-list { display: grid; gap: 10px; }
-.related-item { background: #101b34; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white); transition: 0.2s ease; }
+.related-item { background: #101b34; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--white); transition: 0.2s ease; }
 .related-item:hover { border-color: var(--light); background: var(--card-hover); }
-.related-item img { width: 64px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.related-item-info { min-width: 0; flex: 1; }
-.related-item-cat { font-size: 11px; color: var(--accent); font-weight: 800; display: block; }
-.related-item-title { font-size: 13px; font-weight: 700; line-height: 1.45; margin: 2px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.related-thumb { width: 64px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.related-info { min-width: 0; flex: 1; }
+.related-cat { font-size: 11px; color: var(--accent); font-weight: 800; display: block; }
+.related-title { font-size: 13px; font-weight: 700; line-height: 1.45; margin: 2px 0 0; display: block; }
 footer { margin-top: 36px; background: #101a32; border-top: 1px solid var(--border); padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 footer a { color: #dbe7ff; text-decoration: none; margin: 0 10px; font-weight: 700; }
 footer a:hover { color: var(--light); }
-@media (max-width: 600px) { .article-body { padding: 18px 16px 22px; } .nav-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .article-body { padding: 18px 16px 22px; } }
 </style>
 </head>
 <body>
@@ -93,34 +88,6 @@ footer a:hover { color: var(--light); }
 <main>
   <article class="article-card">
     <img class="article-hero-img" src="../real-betis-atletico-madrid-6-5-ezzalzouli.webp" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800'" alt="في مباراة مجنونة شهدت 11 هدفاً.. الزلزولي يقود ريال بيتيس لفوز مثير على أتلتيكو مدريد (6-5)">
-      <section class="related-section">
-        <h2 class="related-heading">📌 أخبار ومواضيع ذات صلة</h2>
-        <div class="related-list">
-          <a class="related-item" href="caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html">
-            <div class="related-info">
-              <span class="related-cat">الرياضة</span>
-              <span class="related-title">إغلاق باب الترشح لاستضافة نسخ كأس أمم إفريقيا 2028 و2031 و2033.. غياب المغرب والجزائر عن السباق القاري</span>
-            </div>
-            <img class="related-thumb" src="../caf-afcon-2028-2031-2033.webp" alt="كأس أمم إفريقيا 2028 و2031 و2033">
-          </a>
-
-          <a class="related-item" href="san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html">
-            <div class="related-info">
-              <span class="related-cat">الرياضة</span>
-              <span class="related-title">سان سيباستيان تنسحب من استضافة مباريات كأس العالم 2030 بسبب التكاليف وشروط الفيفا</span>
-            </div>
-            <img class="related-thumb" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=200" alt="كأس العالم 2030">
-          </a>
-
-          <a class="related-item" href="cas-tas-verdict-senegal-appeal-afcon-2025-final.html">
-            <div class="related-info">
-              <span class="related-cat">الرياضة</span>
-              <span class="related-title">قرار محكمة التحكيم الرياضي (TAS) بشأن طعن السنغال ونهائي كأس أمم إفريقيا</span>
-            </div>
-            <img class="related-thumb" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=200" alt="كأس أمم إفريقيا">
-          </a>
-        </div>
-      </section>
     <div class="article-body">
       <div class="article-top">
         <span class="category">الرياضة</span>
@@ -155,8 +122,34 @@ footer a:hover { color: var(--light); }
         <button type="button" class="share-btn" onclick="shareArticle()">مشاركة الخبر</button>
       </div>
 
-      <div class="nav-grid" id="articleNav"></div>
-      <div class="related-box" id="relatedBox"></div>
+      <section class="related-section">
+        <h2 class="related-heading">📌 أخبار ومواضيع ذات صلة</h2>
+        <div class="related-list">
+          <a class="related-item" href="caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html">
+            <div class="related-info">
+              <span class="related-cat">الرياضة</span>
+              <span class="related-title">إغلاق باب الترشح لاستضافة نسخ كأس أمم إفريقيا 2028 و2031 و2033.. غياب المغرب والجزائر عن السباق القاري</span>
+            </div>
+            <img class="related-thumb" src="../caf-afcon-2028-2031-2033.webp" alt="كأس أمم إفريقيا 2028 و2031 و2033">
+          </a>
+
+          <a class="related-item" href="san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html">
+            <div class="related-info">
+              <span class="related-cat">الرياضة</span>
+              <span class="related-title">سان سيباستيان تنسحب من استضافة مباريات كأس العالم 2030 بسبب التكاليف وشروط الفيفا</span>
+            </div>
+            <img class="related-thumb" src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=200" alt="كأس العالم 2030">
+          </a>
+
+          <a class="related-item" href="cas-tas-verdict-senegal-appeal-afcon-2025-final.html">
+            <div class="related-info">
+              <span class="related-cat">الرياضة</span>
+              <span class="related-title">قرار محكمة التحكيم الرياضي (TAS) بشأن طعن السنغال ونهائي كأس أمم إفريقيا</span>
+            </div>
+            <img class="related-thumb" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=200" alt="كأس أمم إفريقيا">
+          </a>
+        </div>
+      </section>
     </div>
   </article>
 </main>
@@ -173,64 +166,6 @@ footer a:hover { color: var(--light); }
 </footer>
 
 <script>
-const siteArticles = [
-  {
-    url: 'https://europaarabi.com/articles/real-betis-atletico-madrid-6-5.html',
-    cat: 'الرياضة',
-    title: 'في مباراة مجنونة شهدت 11 هدفاً.. الزلزولي يقود ريال بيتيس لفوز مثير على أتلتيكو مدريد (6-5) في الوقت بدل الضائع',
-    img: '../real-betis-atletico-madrid-6-5-ezzalzouli.webp'
-  },
-  {
-    url: 'https://europaarabi.com/articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
-    cat: 'الهجرة والإقامة',
-    title: 'في فرنسا.. يوم 31 ديسمبر ينتهي قانون تسوية العمال بلا أوراق في المهن التي تعاني نقصاً',
-    img: '../france-regularization-workers.webp'
-  },
-  {
-    url: 'https://europaarabi.com/articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
-    cat: 'الرياضة',
-    title: 'سان سيباستيان الإسبانية تعلن انسحابها الرسمي من استضافة مباريات مونديال 2030 بسبب تكاليف تتجاوز 36 مليون يورو وشروط «فيفا»!',
-    img: '../san-sebastian-world-cup-2030-withdrawal.webp'
-  },
-  {
-    url: 'https://europaarabi.com/articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
-    cat: 'السياسة والاقتصاد',
-    title: '«لن تُرحّلوا أحداً».. نائبة إسبانية تواجه اليمين المتطرف داخل البرلمان دفاعاً عن المهاجرين وتنتقد «إعادة الهجرة»!',
-    img: '../spain-mp-remigration-debate-2026.jpg'
-  }
-];
-
-const currentPath = window.location.pathname;
-const currentIndex = siteArticles.findIndex(a => a.url.endsWith(currentPath));
-
-const navEl = document.getElementById('articleNav');
-if (navEl && currentIndex !== -1) {
-  const prevItem = currentIndex > 0 ? siteArticles[currentIndex - 1] : null;
-  const nextItem = currentIndex < siteArticles.length - 1 ? siteArticles[currentIndex + 1] : null;
-  navEl.innerHTML =
-    (prevItem ? `<a class="nav-btn" href="${prevItem.url}"><span>→ الخبر الأحدث</span><strong>${prevItem.title}</strong></a>` : '<div></div>') +
-    (nextItem ? `<a class="nav-btn" href="${nextItem.url}"><span>الخبر السابق ←</span><strong>${nextItem.title}</strong></a>` : '<div></div>');
-}
-
-const relEl = document.getElementById('relatedBox');
-if (relEl) {
-  const others = siteArticles.filter((_, i) => i !== currentIndex).slice(0, 3);
-  relEl.innerHTML = `
-    <h3>📌 أخبار ومواضيع ذات صلة</h3>
-    <div class="related-list">
-      ${others.map(item => `
-        <a class="related-item" href="${item.url}">
-          <img src="${item.img}" alt="${item.title}" loading="lazy">
-          <div class="related-item-info">
-            <span class="related-item-cat">${item.cat}</span>
-            <p class="related-item-title">${item.title}</p>
-          </div>
-        </a>
-      `).join('')}
-    </div>
-  `;
-}
-
 async function shareArticle() {
   const title = document.title;
   const url = window.location.href;
