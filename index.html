@@ -3985,7 +3985,27 @@ function renderRelatedArticles(item, index) {
   `;
 }
 
+function getStandaloneArticleUrl(index) {
+  const standaloneMap = {
+    0: 'articles/real-betis-atletico-madrid-6-5.html',
+    1: 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
+    2: 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
+    3: 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
+    4: 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
+    5: 'articles/family-reunification-germany-france-2026-requirements-guide.html',
+    6: 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
+    7: 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html'
+  };
+  return standaloneMap[index] || null;
+}
+
 function openArticleByIndex(index, updateUrl = true) {
+  const standaloneUrl = getStandaloneArticleUrl(index);
+  if (standaloneUrl) {
+    window.location.href = standaloneUrl;
+    return;
+  }
+
   const item = articles[index];
   if (!item) return;
   activeArticle = item;
