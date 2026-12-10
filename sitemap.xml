@@ -1,201 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- الصفحة الرئيسية والصفحات التعريفية -->
+  <!-- الصفحات الرئيسية والتعريفية -->
   <url>
     <loc>https://europaarabi.com/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/privacy.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/contact.html</loc>
-    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- المقالات المستقلة (25 مقالاً) -->
-
-    <url>
-    <loc>https://europaarabi.com/articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+  <url>
+    <loc>https://europaarabi.com/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
-    <url>
-    <loc>https://europaarabi.com/articles/exchange-driving-license-france-spain-2026-guide.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-    <url>
-<loc>https://europaarabi.com/articles/france-cheque-energie-2026-demande-31-decembre.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url><loc>https://europaarabi.com/articles/trump-macron-le-pen-france-2027-election-immigration-debate.html</loc>
-    <lastmod>2026-12-08</lastmod>
+  <!-- المقالات المستقلة -->
+  <url>
+    <loc>https://europaarabi.com/articles/chad-visa-free-africa-algeria-2027.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://europaarabi.com/articles/morocco-court-ruling-proof-standards-article-493-2026.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/exchange-driving-license-france-spain-2026-guide.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/france-cheque-energie-2026-demande-31-decembre.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/trump-macron-le-pen-france-2027-election-immigration-debate.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://europaarabi.com/articles/real-betis-atletico-madrid-6-5.html</loc>
-    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html</loc>
-    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/family-reunification-germany-france-2026-requirements-guide.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/renew-residence-card-spain-2026-documents-deadlines-guide.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://europaarabi.com/articles/europe-labor-market-demand-technical-logistics-skills-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/articles/degree-recognition-vocational-training-europe-guide-2026.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://europaarabi.com/articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/articles/digital-transformation-european-administration-digital-id-2026.html</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/europe-energy-market-green-transition-industry-2026.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/europe-job-seeker-visa-requirements-guide-2026.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/european-football-winter-transfers-financial-fair-play-2026.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/germany-recruiting-professional-drivers-technicians-2026.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://europaarabi.com/articles/vox-52-seats-spain-government-negotiations-immigration-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/seasonal-wages-europe-2026.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://europaarabi.com/articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/spain-elections-nov-29-immigration-debate-2026.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/europe-energy-market-green-transition-industry-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/europe-job-seeker-visa-requirements-guide-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/freelance-remote-work-europe-taxes-insurance-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/housing-rent-major-european-cities-contracts-rights-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/european-football-winter-transfers-financial-fair-play-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/germany-recruiting-professional-drivers-technicians-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/spain-immigration-law-reforms-residency-work-permits-2026.html</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://europaarabi.com/articles/tips-learn-host-country-language-europe-integration-2026.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://europaarabi.com/articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/digital-transformation-european-administration-digital-id-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/degree-recognition-vocational-training-europe-guide-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://europaarabi.com/articles/uefa-champions-league-arab-stars-decisive-stage-2026.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/tips-learn-host-country-language-europe-integration-2026.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://europaarabi.com/articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
