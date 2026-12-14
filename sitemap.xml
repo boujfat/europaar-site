@@ -3,7 +3,7 @@
   <!-- الصفحات الرئيسية والتعريفية -->
   <url>
     <loc>https://europaarabi.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -24,6 +24,12 @@
   </url>
 
   <!-- المقالات المستقلة -->
+  <url>
+    <loc>https://europaarabi.com/articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
   <url>
     <loc>https://europaarabi.com/articles/chad-visa-free-africa-algeria-2027.html</loc>
     <lastmod>2026-12-10</lastmod>
