@@ -1958,6 +1958,80 @@ footer {
 
 <script>
 const articles = [
+    {
+    slug: 'italy-work-permits-2027-click-day-official-sites',
+    cat: 'العمل',
+    title: 'إيطاليا تحدد مواعيد استقبال طلبات تشغيل العمال الأجانب لسنة 2027… أول موعد يبدأ يوم 12 يناير، والفرص تشمل عدة قطاعات',
+    publishedAt: '2026-12-14T12:35:00',
+    desc: 'إيطاليا تحدد مواعيد استقبال طلبات تشغيل العمال الأجانب لسنة 2027 بأكثر من 165 ألف إذن دخول للعمل، مع شرح مواعيد التقديم (Click Day) وقائمة المواقع الرسمية المجانية للبحث عن مشغّل.',
+    sections: [
+      {
+        type: 'p',
+        text: 'حددت السلطات الإيطالية الرزنامة الرسمية لاستقبال طلبات تشغيل العمال الأجانب من خارج الاتحاد الأوروبي برسم سنة 2027 ضمن مرسوم التدفقات (Decreto Flussi)، حيث تتجاوز الحصص المخصصة هذه السنة 165 ألف فرصة عمل موزعة على قطاعات الفلاحة، السياحة والفنادق، العمل غير الموسمي بعقود دائمة، الرعاية المنزلية، والعمل الحر.'
+      },
+      {
+        type: 'p',
+        text: 'وبالنسبة للراغبين في العمل بإيطاليا، تتوفر مواقع رسمية ومجانية للبحث عن عروض الشغل والتواصل مع أصحاب العمل دون الحاجة إلى دفع أي مقابل مالي لأي وسيط؛ إذ يرتكز المسار القانوني بالكامل على العثور على صاحب عمل (مشغّل) في إيطاليا يتولى تقديم الطلب باسم العامل.'
+      },
+      {
+        type: 'h3',
+        text: 'كم عدد الفرص المتاحة لسنة 2027؟'
+      },
+      {
+        type: 'ul',
+        items: [
+          '89,000 إذن: للعمل الموسمي في الفلاحة والسياحة.',
+          '76,200 إذن: للعمل غير الموسمي بعقود دائمة.',
+          '650 إذناً: للعمل الحر.'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'مواعيد إرسال الطلبات (Click Day)'
+      },
+      {
+        type: 'ul',
+        items: [
+          '12 يناير 2027: العمل الموسمي في الفلاحة.',
+          '9 فبراير 2027: العمل الموسمي في السياحة والفنادق.',
+          '16 فبراير 2027: العمل غير الموسمي في باقي القطاعات.',
+          '18 فبراير 2027: رعاية المسنين والعمل المنزلي.',
+          'تستمر فترة استقبال الطلبات حتى 31 ديسمبر 2027 ما دامت الحصص متوفرة.'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'من يقدّم الطلب وتنبيه حول التعبئة المسبقة'
+      },
+      {
+        type: 'p',
+        text: 'العامل لا يقدم الطلب بنفسه، بل صاحب العمل في إيطاليا عبر بوابة وزارة الداخلية للحصول على إذن «النولا أوستا» (Nulla Osta)، ثم يطلب العامل التأشيرة من القنصلية الإيطالية في بلده. كما أن التعبئة المسبقة للطلبات انتهت يوم 7 ديسمبر، وتُعالج الطلبات حسب ترتيب إرسالها لذلك تنفد الحصص في الساعات الأولى.'
+      },
+      {
+        type: 'h3',
+        text: 'مواقع رسمية ومجانية للبحث عن عمل في إيطاليا'
+      },
+      {
+        type: 'ul',
+        items: [
+          'EURES (eures.europa.eu): البوابة الأوروبية الرسمية للتشغيل، وفيها عروض عمل في إيطاليا ومستشارون مجانيون.',
+          'SIISL (siisl.lavoro.gov.it): المنصة الرسمية لوزارة العمل الإيطالية لعروض العمل ورفع السيرة الذاتية.',
+          'مراكز التشغيل العمومية (Centri per l\'impiego) في كل جهة إيطالية.',
+          'Integrazione Migranti (integrazionemigranti.gov.it): البوابة الرسمية للحكومة الإيطالية الخاصة بالمهاجرين.'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'احذروا النصب'
+      },
+      {
+        type: 'p',
+        text: 'الإذن بالعمل لا يُشترى، فلا تدفعوا المال لمن يبيع «عقود عمل» على الإنترنت. المصادر: وزارة العمل الإيطالية، EURES، المنشور المشترك 7185/2026، IPSOA، QuiFinanza.'
+      }
+    ],
+    img: 'images/italy-work-permits-2027-decreto-flussi.webp',
+    fallbackImg: 'images/seasonal-wages-2026.jpg'
+  },
   {
     slug: 'feijoo-spain-48-hour-residency-construction-workers-promise-2026',
     cat: 'الهجرة والإقامة',
@@ -4536,45 +4610,44 @@ function renderRelatedArticles(item, index) {
   
 function getStandaloneArticleUrl(index) {
   const standaloneMap = {
-    0: 'articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026.html',
-    1: 'articles/chad-visa-free-africa-algeria-2027.html',
-    2: 'articles/morocco-court-ruling-proof-standards-article-493-2026.html',
-    3: 'articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html',
-    4: 'articles/exchange-driving-license-france-spain-2026-guide.html',
-    5: 'articles/france-cheque-energie-2026-demande-31-decembre.html',
-    6: 'articles/trump-macron-le-pen-france-2027-election-immigration-debate.html',
-    7: 'articles/real-betis-atletico-madrid-6-5.html',
-    8: 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
-    9: 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
-    10: 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
-    11: 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
-    12: 'articles/family-reunification-germany-france-2026-requirements-guide.html',
-    13: 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
-    14: 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html',
-    15: 'articles/europe-labor-market-demand-technical-logistics-skills-2026.html',
-    16: 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html',
-    17: 'articles/vox-52-seats-spain-government-negotiations-immigration-2026.html',
-    18: 'articles/seasonal-wages-europe-2026.html',
-    19: 'articles/spain-elections-nov-29-immigration-debate-2026.html',
-    20: 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html',
-    21: 'articles/europe-energy-market-green-transition-industry-2026.html',
-    22: 'articles/housing-rent-major-european-cities-contracts-rights-2026.html',
-    23: 'articles/european-football-winter-transfers-financial-fair-play-2026.html',
-    24: 'articles/germany-recruiting-professional-drivers-technicians-2026.html',
-    25: 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html',
-    26: 'articles/spain-immigration-law-reforms-residency-work-permits-2026.html',
-    27: 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html',
-    28: 'articles/digital-transformation-european-administration-digital-id-2026.html',
-    29: 'articles/degree-recognition-vocational-training-europe-guide-2026.html',
-    30: 'articles/uefa-champions-league-arab-stars-decisive-stage-2026.html',
-    31: 'articles/tips-learn-host-country-language-europe-integration-2026.html',
-    32: 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
-    33: 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
+    0: 'articles/italy-work-permits-2027-click-day-official-sites.html',
+    1: 'articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026.html',
+    2: 'articles/chad-visa-free-africa-algeria-2027.html',
+    3: 'articles/morocco-court-ruling-proof-standards-article-493-2026.html',
+    4: 'articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html',
+    5: 'articles/exchange-driving-license-france-spain-2026-guide.html',
+    6: 'articles/france-cheque-energie-2026-demande-31-decembre.html',
+    7: 'articles/trump-macron-le-pen-france-2027-election-immigration-debate.html',
+    8: 'articles/real-betis-atletico-madrid-6-5.html',
+    9: 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
+    10: 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
+    11: 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
+    12: 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
+    13: 'articles/family-reunification-germany-france-2026-requirements-guide.html',
+    14: 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
+    15: 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html',
+    16: 'articles/europe-labor-market-demand-technical-logistics-skills-2026.html',
+    17: 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html',
+    18: 'articles/vox-52-seats-spain-government-negotiations-immigration-2026.html',
+    19: 'articles/seasonal-wages-europe-2026.html',
+    20: 'articles/spain-elections-nov-29-immigration-debate-2026.html',
+    21: 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html',
+    22: 'articles/europe-energy-market-green-transition-industry-2026.html',
+    23: 'articles/housing-rent-major-european-cities-contracts-rights-2026.html',
+    24: 'articles/european-football-winter-transfers-financial-fair-play-2026.html',
+    25: 'articles/germany-recruiting-professional-drivers-technicians-2026.html',
+    26: 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html',
+    27: 'articles/spain-immigration-law-reforms-residency-work-permits-2026.html',
+    28: 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html',
+    29: 'articles/digital-transformation-european-administration-digital-id-2026.html',
+    30: 'articles/degree-recognition-vocational-training-europe-guide-2026.html',
+    31: 'articles/uefa-champions-league-arab-stars-decisive-stage-2026.html',
+    32: 'articles/tips-learn-host-country-language-europe-integration-2026.html',
+    33: 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
+    34: 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
   };
   return standaloneMap[index] || null;
 }
-
-
 function openArticleByIndex(index, updateUrl = true) {
   const standaloneUrl = getStandaloneArticleUrl(index);
   if (standaloneUrl) {
