@@ -1959,6 +1959,41 @@ footer {
 <script>
 const articles = [
     {
+    slug: 'morocco-ambassador-zainab-benthila-israel-2026',
+    cat: 'السياسة والاقتصاد',
+    title: 'الملك محمد السادس يعين زينب بنتهيلة أول سفيرة للمغرب لدى إسرائيل عقب الاتفاق على رفع التمثيل الدبلوماسي إلى مستوى السفارات!',
+    publishedAt: '2026-12-14T23:55:00',
+    desc: 'أقر المجلس الوزاري المغربي برئاسة الملك محمد السادس تعيين الدبلوماسية زينب بنتهيلة أول سفيرة للمغرب لدى إسرائيل عقب الاتفاق على رفع التمثيل الدبلوماسي إلى مستوى السفارات.',
+    sections: [
+      {
+        type: 'p',
+        text: 'أقر المجلس الوزاري المغربي، المنعقد يوم الاثنين 14 دجنبر 2026 بالقصر الملكي بالرباط برئاسة العاهل المغربي الملك محمد السادس، تعيين الدبلوماسية زينب بنتهيلة أول سفيرة للمملكة المغربية لدى دولة إسرائيل، وذلك في سياق الاتفاق المعلن في شتنبر 2026 على الارتقاء بالتمثيل الدبلوماسي المتبادل من مكتبي اتصال إلى سفارتين كاملتين وتعيين سفيرين (بحسب المعطيات الواردة ومنشور «طنجة 24» وتقارير صحفية من بينها «هسبريس» و«الشرق للأخبار» و«مدار 21»).'
+      },
+      {
+        type: 'h3',
+        text: 'المسار المهني للدبلوماسية زينب بنتهيلة'
+      },
+      {
+        type: 'ul',
+        items: [
+          'خبرة تتجاوز عقدين: تتمتع بنتهيلة بخبرة دبلوماسية تمتد لأكثر من عقدين داخل وزارة الشؤون الخارجية المغربية وفي بعثات المملكة بالخارج.',
+          'مناصب دبلوماسية بارزة: شغلت منصب نائبة رئيس البعثة الدبلوماسية المغربية في واشنطن برتبة وزيرة مفوضة، إلى جانب مناصب سابقة في العلاقات الثنائية.',
+          'حركة تعيينات شاملة: يأتي هذا التعيين ضمن حركة تعيينات شملت عدداً من السفراء الجدد لدى دول ومؤسسات إقليمية ودولية في إطار الدينامية الدبلوماسية والتوازنات الجيوسياسية الراهنة (بحسب المعطيات الواردة وتقارير صحفية من بينها «هسبريس» و«مدار 21»).'
+        ]
+      },
+      {
+        type: 'h3',
+        text: 'سؤال للنقاش'
+      },
+      {
+        type: 'p',
+        text: 'في نظرك، كيف تؤثر التحولات الدبلوماسية والارتقاء بمستوى التمثيل الرسمي على الحسابات الإقليمية والدولية، وما انعكاسات ذلك على متابعة الجاليات والمواطنين للتطورات السياسية في المنطقة؟'
+      }
+    ],
+    img: 'images/morocco-ambassador-zainab-benthila-israel-2026.webp',
+    fallbackImg: 'images/logo.jpg'
+  },
+    {
     slug: 'italy-work-permits-2027-click-day-official-sites',
     cat: 'العمل',
     title: 'إيطاليا تحدد مواعيد استقبال طلبات تشغيل العمال الأجانب لسنة 2027… أول موعد يبدأ يوم 12 يناير، والفرص تشمل عدة قطاعات',
@@ -4609,8 +4644,8 @@ function renderRelatedArticles(item, index) {
 }
   
 function getStandaloneArticleUrl(index) {
-  const standaloneMap = {
-    0: 'articles/italy-work-permits-2027-click-day-official-sites.html',
+    const standaloneMap = {
+    0: 'articles/morocco-ambassador-zainab-benthila-israel-2026.html',
     1: 'articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026.html',
     2: 'articles/chad-visa-free-africa-algeria-2027.html',
     3: 'articles/morocco-court-ruling-proof-standards-article-493-2026.html',
@@ -4646,6 +4681,7 @@ function getStandaloneArticleUrl(index) {
     33: 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
     34: 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
   };
+
   return standaloneMap[index] || null;
 }
 function openArticleByIndex(index, updateUrl = true) {
