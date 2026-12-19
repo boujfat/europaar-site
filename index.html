@@ -1162,7 +1162,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 (async function initSite() {
   try {
-    const res = await fetch('articles.json', { cache: 'no-store' });
+    const res = await fetch('data/articles.json', { cache: 'no-store' });
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json) && json.length) articles = json;
