@@ -441,11 +441,11 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
   <div class="main-header">
     <button class="menu-btn" id="menuToggleBtn" type="button" onclick="toggleMenu()" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
-    <a href="index.html" class="brand-center" onclick="goHome(event)" aria-label="العودة إلى الصفحة الرئيسية">
+    <a href="/" class="brand-center" onclick="goHome(event)" aria-label="العودة إلى الصفحة الرئيسية">
       <h1>أوروبا <span>بالعربية</span></h1>
     </a>
 
-    <a href="index.html" onclick="goHome(event)" aria-label="شعار أوروبا بالعربية" class="logo-icon">
+    <a href="/" onclick="goHome(event)" aria-label="شعار أوروبا بالعربية" class="logo-icon">
       <img src="images/logo.jpg" alt="شعار أوروبا بالعربية" onerror="this.outerHTML='EU'">
     </a>
   </div>
@@ -623,62 +623,62 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
   <h2 style="color:#fff;margin:0 0 6px">أوروبا بالعربية</h2>
   <div>أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد في أوروبا.</div>
   <div class="footer-links">
-    <a href="about.html">من نحن</a>
-    <a href="privacy.html">سياسة الخصوصية</a>
-    <a href="contact.html">اتصل بنا</a>
+    <a href="/about">من نحن</a>
+    <a href="/privacy">سياسة الخصوصية</a>
+    <a href="/contact">اتصل بنا</a>
   </div>
   <p style="margin:6px 0 0">جميع الحقوق محفوظة © <span id="year"></span> أوروبا بالعربية</p>
 </footer>
 
 <script>
 const SITE_ORIGIN = 'https://europaarabi.com';
-const HOME_PATH = 'index.html';
+const HOME_PATH = '/';
 
-/* خريطة موحدة لمسارات المقالات المستقلة */
+/* خريطة موحدة لمسارات المقالات المستقلة (Clean URLs بدون .html) */
 const STANDALONE_ARTICLE_PATHS = {
-  'eu-india-free-trade-agreement-2026': 'articles/eu-india-free-trade-agreement-2026.html',
-  'us-court-order-dv-2027-lottery-registration-dates-appeal-2026': 'articles/us-court-order-dv-2027-lottery-registration-dates-appeal-2026.html',
-  'morocco-kfw-500m-loans-water-climate-women-enterprises-2026': 'articles/morocco-kfw-500m-loans-water-climate-women-enterprises-2026.html',
-  'porto-zamora-municipal-housing-2026': 'articles/porto-zamora-municipal-housing-2026.html',
-  'morocco-ambassador-zainab-benthila-israel-2026': 'articles/morocco-ambassador-zainab-benthila-israel-2026.html',
-  'italy-work-permits-2027-click-day-official-sites': 'articles/italy-work-permits-2027-click-day-official-sites.html',
-  'feijoo-spain-48-hour-residency-construction-workers-promise-2026': 'articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026.html',
-  'chad-visa-free-africa-algeria-2027': 'articles/chad-visa-free-africa-algeria-2027.html',
-  'morocco-court-ruling-proof-standards-article-493-2026': 'articles/morocco-court-ruling-proof-standards-article-493-2026.html',
-  'caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026': 'articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026.html',
-  'exchange-driving-license-france-spain-2026-guide': 'articles/exchange-driving-license-france-spain-2026-guide.html',
-  'france-cheque-energie-2026-demande-31-decembre': 'articles/france-cheque-energie-2026-demande-31-decembre.html',
-  'trump-macron-le-pen-france-2027-election-immigration-debate': 'articles/trump-macron-le-pen-france-2027-election-immigration-debate.html',
-  'real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026': 'articles/real-betis-atletico-madrid-6-5.html',
-  'france-december-31-regularization-undocumented-workers-shortage-jobs-2026': 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026.html',
-  'san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions': 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions.html',
-  'spain-mp-defends-immigrants-rejects-remigration-parliament-2026': 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026.html',
-  'spain-pp-vox-government-formation-talks-program-priorities-2026': 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026.html',
-  'family-reunification-germany-france-2026-requirements-guide': 'articles/family-reunification-germany-france-2026-requirements-guide.html',
-  'renew-residence-card-spain-2026-documents-deadlines-guide': 'articles/renew-residence-card-spain-2026-documents-deadlines-guide.html',
-  'unesco-morocco-algeria-zellige-cultural-heritage-2026': 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026.html',
-  'europe-labor-market-demand-technical-logistics-skills-2026': 'articles/europe-labor-market-demand-technical-logistics-skills-2026.html',
-  'morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026': 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026.html',
-  'vox-52-seats-spain-government-negotiations-immigration-2026': 'articles/vox-52-seats-spain-government-negotiations-immigration-2026.html',
-  'seasonal-wages-europe-2026': 'articles/seasonal-wages-europe-2026.html',
-  'spain-elections-nov-29-immigration-debate-2026': 'articles/spain-elections-nov-29-immigration-debate-2026.html',
-  'spain-debate-abascal-sanchez-morocco-world-cup-2030': 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030.html',
-  'europe-energy-market-green-transition-industry-2026': 'articles/europe-energy-market-green-transition-industry-2026.html',
-  'housing-rent-major-european-cities-contracts-rights-2026': 'articles/housing-rent-major-european-cities-contracts-rights-2026.html',
-  'european-football-winter-transfers-financial-fair-play-2026': 'articles/european-football-winter-transfers-financial-fair-play-2026.html',
-  'germany-recruiting-professional-drivers-technicians-2026': 'articles/germany-recruiting-professional-drivers-technicians-2026.html',
-  'european-entry-exit-system-ees-schengen-travel-guide-2026': 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026.html',
-  'spain-immigration-law-reforms-residency-work-permits-2026': 'articles/spain-immigration-law-reforms-residency-work-permits-2026.html',
-  'ecb-inflation-interest-rates-mortgages-eurozone-2026': 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026.html',
-  'digital-transformation-european-administration-digital-id-2026': 'articles/digital-transformation-european-administration-digital-id-2026.html',
-  'degree-recognition-vocational-training-europe-guide-2026': 'articles/degree-recognition-vocational-training-europe-guide-2026.html',
-  'uefa-champions-league-arab-stars-decisive-stage-2026': 'articles/uefa-champions-league-arab-stars-decisive-stage-2026.html',
-  'tips-learn-host-country-language-europe-integration-2026': 'articles/tips-learn-host-country-language-europe-integration-2026.html',
-  'cas-tas-verdict-senegal-appeal-afcon-2025-final': 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final.html',
-  'ryad-mezzour-morocco-competes-europe-migration-challenges-2026': 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026.html'
+  'eu-india-free-trade-agreement-2026': 'articles/eu-india-free-trade-agreement-2026',
+  'us-court-order-dv-2027-lottery-registration-dates-appeal-2026': 'articles/us-court-order-dv-2027-lottery-registration-dates-appeal-2026',
+  'morocco-kfw-500m-loans-water-climate-women-enterprises-2026': 'articles/morocco-kfw-500m-loans-water-climate-women-enterprises-2026',
+  'porto-zamora-municipal-housing-2026': 'articles/porto-zamora-municipal-housing-2026',
+  'morocco-ambassador-zainab-benthila-israel-2026': 'articles/morocco-ambassador-zainab-benthila-israel-2026',
+  'italy-work-permits-2027-click-day-official-sites': 'articles/italy-work-permits-2027-click-day-official-sites',
+  'feijoo-spain-48-hour-residency-construction-workers-promise-2026': 'articles/feijoo-spain-48-hour-residency-construction-workers-promise-2026',
+  'chad-visa-free-africa-algeria-2027': 'articles/chad-visa-free-africa-algeria-2027',
+  'morocco-court-ruling-proof-standards-article-493-2026': 'articles/morocco-court-ruling-proof-standards-article-493-2026',
+  'caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026': 'articles/caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026',
+  'exchange-driving-license-france-spain-2026-guide': 'articles/exchange-driving-license-france-spain-2026-guide',
+  'france-cheque-energie-2026-demande-31-decembre': 'articles/france-cheque-energie-2026-demande-31-decembre',
+  'trump-macron-le-pen-france-2027-election-immigration-debate': 'articles/trump-macron-le-pen-france-2027-election-immigration-debate',
+  'real-betis-atletico-madrid-6-5': 'articles/real-betis-atletico-madrid-6-5',
+  'france-december-31-regularization-undocumented-workers-shortage-jobs-2026': 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026',
+  'san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions': 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions',
+  'spain-mp-defends-immigrants-rejects-remigration-parliament-2026': 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026',
+  'spain-pp-vox-government-formation-talks-program-priorities-2026': 'articles/spain-pp-vox-government-formation-talks-program-priorities-2026',
+  'family-reunification-germany-france-2026-requirements-guide': 'articles/family-reunification-germany-france-2026-requirements-guide',
+  'renew-residence-card-spain-2026-documents-deadlines-guide': 'articles/renew-residence-card-spain-2026-documents-deadlines-guide',
+  'unesco-morocco-algeria-zellige-cultural-heritage-2026': 'articles/unesco-morocco-algeria-zellige-cultural-heritage-2026',
+  'europe-labor-market-demand-technical-logistics-skills-2026': 'articles/europe-labor-market-demand-technical-logistics-skills-2026',
+  'morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026': 'articles/morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026',
+  'vox-52-seats-spain-government-negotiations-immigration-2026': 'articles/vox-52-seats-spain-government-negotiations-immigration-2026',
+  'seasonal-wages-europe-2026': 'articles/seasonal-wages-europe-2026',
+  'spain-elections-nov-29-immigration-debate-2026': 'articles/spain-elections-nov-29-immigration-debate-2026',
+  'spain-debate-abascal-sanchez-morocco-world-cup-2030': 'articles/spain-debate-abascal-sanchez-morocco-world-cup-2030',
+  'europe-energy-market-green-transition-industry-2026': 'articles/europe-energy-market-green-transition-industry-2026',
+  'housing-rent-major-european-cities-contracts-rights-2026': 'articles/housing-rent-major-european-cities-contracts-rights-2026',
+  'european-football-winter-transfers-financial-fair-play-2026': 'articles/european-football-winter-transfers-financial-fair-play-2026',
+  'germany-recruiting-professional-drivers-technicians-2026': 'articles/germany-recruiting-professional-drivers-technicians-2026',
+  'european-entry-exit-system-ees-schengen-travel-guide-2026': 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026',
+  'spain-immigration-law-reforms-residency-work-permits-2026': 'articles/spain-immigration-law-reforms-residency-work-permits-2026',
+  'ecb-inflation-interest-rates-mortgages-eurozone-2026': 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026',
+  'digital-transformation-european-administration-digital-id-2026': 'articles/digital-transformation-european-administration-digital-id-2026',
+  'degree-recognition-vocational-training-europe-guide-2026': 'articles/degree-recognition-vocational-training-europe-guide-2026',
+  'uefa-champions-league-arab-stars-decisive-stage-2026': 'articles/uefa-champions-league-arab-stars-decisive-stage-2026',
+  'tips-learn-host-country-language-europe-integration-2026': 'articles/tips-learn-host-country-language-europe-integration-2026',
+  'cas-tas-verdict-senegal-appeal-afcon-2025-final': 'articles/cas-tas-verdict-senegal-appeal-afcon-2025-final',
+  'ryad-mezzour-morocco-competes-europe-migration-challenges-2026': 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026'
 };
 
-/* يُفضّل تحميل articles.json مباشرة مع الإبقاء على النسخة المضمنة كاحتياطي */
+/* يُفضّل تحميل data/articles.json مباشرة مع الإبقاء على النسخة المضمنة كاحتياطي */
 const FALLBACK_ARTICLES = [
   {
     slug: 'eu-india-free-trade-agreement-2026',
@@ -998,7 +998,7 @@ function render(list) {
   const grid = document.getElementById('newsGrid');
   const rawQuery = document.getElementById('search')?.value.trim() || '';
   const isSearchMode = rawQuery.length > 0;
-  const displayList = (!isSearchMode && currentCategory === 'الكل') ? list.filter((_, idx) => idx !== 0) : list;
+  const displayList = (!isSearchMode && currentCategory === 'الكل' && list.length > 1) ? list.filter((_, idx) => idx !== 0) : list;
 
   grid.classList.toggle('search-results-mode', isSearchMode);
   document.getElementById('searchToolbar')?.classList.toggle('active', isSearchMode);
@@ -1193,7 +1193,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   if (!localStorage.getItem('ea_cookie_consent_v1')) {
     const banner = document.createElement('div');
     banner.className = 'cookie-banner visible';
-    banner.innerHTML = `<div class="cookie-banner-text">نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح وفق <a href="privacy.html">سياسة الخصوصية</a>.</div><div class="cookie-banner-actions"><button type="button" class="cookie-accept-btn" id="eaCookieAccept">موافق</button><button type="button" class="cookie-decline-btn" id="eaCookieDecline">إغلاق</button></div>`;
+    banner.innerHTML = `<div class="cookie-banner-text">نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح وفق <a href="/privacy">سياسة الخصوصية</a>.</div><div class="cookie-banner-actions"><button type="button" class="cookie-accept-btn" id="eaCookieAccept">موافق</button><button type="button" class="cookie-decline-btn" id="eaCookieDecline">إغلاق</button></div>`;
     document.body.appendChild(banner);
     document.getElementById('eaCookieAccept').onclick = () => { localStorage.setItem('ea_cookie_consent_v1', 'accepted'); banner.remove(); };
     document.getElementById('eaCookieDecline').onclick = () => { localStorage.setItem('ea_cookie_consent_v1', 'dismissed'); banner.remove(); };
