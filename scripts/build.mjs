@@ -20,6 +20,16 @@ const escapeHtml = (s = '') =>
 const toAbsUrl = (img = 'images/logo.jpg') =>
   /^https?:\/\//i.test(img) ? img : `${SITE_URL}/${String(img).replace(/^\//, '')}`;
 
+const formatArabicDate = (value = '') => {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return new Intl.DateTimeFormat('ar', {
+    dateStyle: 'long',
+    timeStyle: 'short'
+  }).format(d);
+};
+
 const renderSections = (sections = []) =>
   sections
     .map((sec) => {
@@ -32,12 +42,16 @@ const renderSections = (sections = []) =>
     })
     .join('\n');
 
+const fallbackLogo = `${SITE_URL}/images/logo.jpg`;
+
 for (const art of articles) {
-  const slug = art.slug.trim();
+  if (!art || !art.slug) continue;
+  const slug = String(art.slug).trim();
   const url = `${SITE_URL}/articles/${slug}.html`;
   const img = toAbsUrl(art.img || art.fallbackImg || 'images/logo.jpg');
   const desc = escapeHtml(art.desc || '');
   const title = escapeHtml(art.title || '');
+  const dateText = formatArabicDate(art.publishedAt || '');
 
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -54,9 +68,9 @@ for (const art of articles) {
       '@type': 'Organization',
       name: 'أوروبا بالعربية',
       url: `${SITE_URL}/`,
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.jpg` }
+      logo: { '@type': 'ImageObject', url: fallbackLogo }
     }
-  });
+  }).replace(/</g, '\\u003c');
 
   const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -71,7 +85,7 @@ for (const art of articles) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${img}">
+<meta property="og:image" content="${escapeHtml(img)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${schema}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap">
@@ -93,9 +107,9 @@ for (const art of articles) {
       <a href="../index.html">← العودة إلى الرئيسية</a>
       <span>${escapeHtml(art.cat || '')}</span>
     </div>
-    <img class="hero" src="${escapeHtml(art.img || '../images/logo.jpg')}" alt="${title}">
+    <img class="hero" src="${escapeHtml(img)}" alt="${title}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackLogo)}';">
     <h1>${title}</h1>
-    <div class="meta">${escapeHtml(art.publishedAt || '')}</div>
+    <div class="meta">${escapeHtml(dateText)}</div>
     <article class="content">${renderSections(art.sections)}</article>
   </main>
 </body>
@@ -106,9 +120,11 @@ for (const art of articles) {
 
 const urls = [
   `  <url><loc>${SITE_URL}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
-  ...articles.map(
-    (a) => `  <url><loc>${SITE_URL}/articles/${a.slug.trim()}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
-  )
+  ...articles
+    .filter((a) => a && a.slug)
+    .map(
+      (a) => `  <url><loc>${SITE_URL}/articles/${String(a.slug).trim()}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
+    )
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.resolve('sitemap.xml'), sitemap, 'utf8');
