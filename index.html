@@ -365,6 +365,16 @@ header {
 .reading-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--light)); }
 .read-time-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(98, 165, 255, 0.12); color: var(--light); border: 1px solid rgba(98, 165, 255, 0.25); padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .modal-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(41, 56, 82, 0.8); }
+.modal-nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.modal-nav-btn { background: #101b34; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--white); text-align: right; display: flex; flex-direction: column; gap: 4px; }
+.related-box { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+.related-box h4 { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--light); }
+.related-list { display: grid; gap: 10px; }
+.related-item { background: #101b34; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.related-item img { width: 64px; height: 52px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.related-item-info { min-width: 0; flex: 1; }
+.related-item-cat { font-size: 11px; color: var(--accent); font-weight: 800; display: block; }
+.related-item-title { font-size: 13px; font-weight: 700; line-height: 1.45; margin: 2px 0 0; }
 .modal-img { width: 100%; aspect-ratio: 16 / 9; max-height: 400px; object-fit: cover; object-position: center 20%; display: block; }
 .modal-body { padding: 20px 22px 24px; }
 .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -436,7 +446,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
     </a>
 
     <a href="/" onclick="goHome(event)" aria-label="شعار أوروبا بالعربية" class="logo-icon">
-      <img src="images/logo.jpg" alt="شعار أوروبا بالعربية" onerror="this.onerror=null;this.parentElement.textContent='EU';">
+      <img src="images/logo.jpg" alt="شعار أوروبا بالعربية" onerror="this.outerHTML='EU'">
     </a>
   </div>
 
@@ -601,6 +611,8 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
       <div class="modal-actions" id="modalActions">
         <button class="share-btn" onclick="shareCurrentArticle()">مشاركة الخبر</button>
       </div>
+      <div id="modalNavWrap"></div>
+      <div id="modalRelatedWrap"></div>
     </div>
   </div>
 </div>
@@ -622,6 +634,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 const SITE_ORIGIN = 'https://europaarabi.com';
 const HOME_PATH = '/';
 
+/* خريطة موحدة لمسارات المقالات المستقلة (Clean URLs بدون .html) */
 const STANDALONE_ARTICLE_PATHS = {
   'eu-india-free-trade-agreement-2026': 'articles/eu-india-free-trade-agreement-2026',
   'us-court-order-dv-2027-lottery-registration-dates-appeal-2026': 'articles/us-court-order-dv-2027-lottery-registration-dates-appeal-2026',
@@ -636,7 +649,7 @@ const STANDALONE_ARTICLE_PATHS = {
   'exchange-driving-license-france-spain-2026-guide': 'articles/exchange-driving-license-france-spain-2026-guide',
   'france-cheque-energie-2026-demande-31-decembre': 'articles/france-cheque-energie-2026-demande-31-decembre',
   'trump-macron-le-pen-france-2027-election-immigration-debate': 'articles/trump-macron-le-pen-france-2027-election-immigration-debate',
-  'real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026': 'articles/real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026',
+  'real-betis-atletico-madrid-6-5': 'articles/real-betis-atletico-madrid-6-5',
   'france-december-31-regularization-undocumented-workers-shortage-jobs-2026': 'articles/france-december-31-regularization-undocumented-workers-shortage-jobs-2026',
   'san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions': 'articles/san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions',
   'spain-mp-defends-immigrants-rejects-remigration-parliament-2026': 'articles/spain-mp-defends-immigrants-rejects-remigration-parliament-2026',
@@ -654,7 +667,6 @@ const STANDALONE_ARTICLE_PATHS = {
   'housing-rent-major-european-cities-contracts-rights-2026': 'articles/housing-rent-major-european-cities-contracts-rights-2026',
   'european-football-winter-transfers-financial-fair-play-2026': 'articles/european-football-winter-transfers-financial-fair-play-2026',
   'germany-recruiting-professional-drivers-technicians-2026': 'articles/germany-recruiting-professional-drivers-technicians-2026',
-  'europe-job-seeker-visa-requirements-guide-2026': 'articles/europe-job-seeker-visa-requirements-guide-2026',
   'european-entry-exit-system-ees-schengen-travel-guide-2026': 'articles/european-entry-exit-system-ees-schengen-travel-guide-2026',
   'spain-immigration-law-reforms-residency-work-permits-2026': 'articles/spain-immigration-law-reforms-residency-work-permits-2026',
   'ecb-inflation-interest-rates-mortgages-eurozone-2026': 'articles/ecb-inflation-interest-rates-mortgages-eurozone-2026',
@@ -666,6 +678,7 @@ const STANDALONE_ARTICLE_PATHS = {
   'ryad-mezzour-morocco-competes-europe-migration-challenges-2026': 'articles/ryad-mezzour-morocco-competes-europe-migration-challenges-2026'
 };
 
+/* يُفضّل تحميل data/articles.json مباشرة مع الإبقاء على النسخة المضمنة كاحتياطي */
 const FALLBACK_ARTICLES = [
   {
     slug: 'eu-india-free-trade-agreement-2026',
@@ -955,11 +968,10 @@ function renderFeaturedLatest() {
   }
   sectionEl.style.display = 'block';
   const latest = articles[0];
-  const fallback = escapeHtml(latest.fallbackImg || 'images/logo.jpg');
-  const onErr = `onerror="this.onerror=null;this.src='${fallback}';"`;
+  const onErr = latest.fallbackImg ? `onerror="this.onerror=null;this.src='${latest.fallbackImg}'"` : '';
   containerEl.innerHTML = `
     <article class="featured-card" onclick="openArticleByIndex(0)">
-      <img src="${escapeHtml(latest.img || 'images/logo.jpg')}" ${onErr} alt="${escapeHtml(latest.title)}">
+      <img src="${latest.img}" ${onErr} alt="${escapeHtml(latest.title)}">
       <div class="featured-card-body">
         <div>
           <div class="featured-badge-row">
@@ -1001,13 +1013,12 @@ function render(list) {
 
   grid.innerHTML = displayList.map(a => {
     const realIndex = articles.indexOf(a);
-    const fallback = escapeHtml(a.fallbackImg || 'images/logo.jpg');
-    const onErr = `onerror="this.onerror=null;this.src='${fallback}';"`;
+    const onErr = a.fallbackImg ? `onerror="this.onerror=null;this.src='${a.fallbackImg}'"` : '';
     const titleHtml = isSearchMode ? highlightQuery(a.title, rawQuery) : escapeHtml(a.title);
     const snippetHtml = isSearchMode ? highlightQuery(getSearchSnippet(a, rawQuery), rawQuery) : escapeHtml(getSearchSnippet(a, rawQuery));
     return `
       <article class="card" onclick="openArticleByIndex(${realIndex})">
-        <img src="${escapeHtml(a.img || 'images/logo.jpg')}" ${onErr} alt="${escapeHtml(a.title)}" loading="lazy">
+        <img src="${a.img}" ${onErr} alt="${escapeHtml(a.title)}" loading="lazy">
         <div class="card-content">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <span class="category">${escapeHtml(a.cat)}</span>
@@ -1075,8 +1086,8 @@ function openArticleByIndex(index, updateUrl = true) {
 
   const imgEl = document.getElementById('modalImg');
   imgEl.style.display = 'block';
-  imgEl.src = item.img || 'images/logo.jpg';
-  imgEl.onerror = function () { this.onerror = null; this.src = item.fallbackImg || 'images/logo.jpg'; };
+  imgEl.src = item.img;
+  imgEl.onerror = function () { this.onerror = null; if (item.fallbackImg) this.src = item.fallbackImg; else this.style.display = 'none'; };
   document.getElementById('modalCat').textContent = item.cat;
   document.getElementById('modalTitle').textContent = item.title;
   document.getElementById('modalDate').textContent = `🕒 ${formatPublishTime(item)}`;
