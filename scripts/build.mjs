@@ -70,9 +70,9 @@ const getRelatedArticles = (current, all) => {
 
 const fallbackLogoSrc = '/images/logo.jpg';
 const fallbackLogoAbs = `${SITE_URL}/images/logo.jpg`;
+const validArticles = articles.filter((a) => a && a.slug && String(a.slug).trim());
 
-for (const art of articles) {
-  if (!art || !art.slug) continue;
+for (const art of validArticles) {
   const slug = String(art.slug).trim();
   const url = `${SITE_URL}/articles/${slug}.html`;
   const coverSrc = toSiteImgSrc(art.img, art.fallbackImg || fallbackLogoSrc);
@@ -83,7 +83,7 @@ for (const art of articles) {
   const cat = String(art.cat || 'أخبار').trim();
   const dateText = formatArabicDate(art.publishedAt || '');
   const readMins = estimateReadMinutes(art);
-  const related = getRelatedArticles(art, articles);
+  const related = getRelatedArticles(art, validArticles);
 
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -130,6 +130,7 @@ for (const art of articles) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="${escapeHtml(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 <meta property="og:site_name" content="أوروبا بالعربية">
 <meta property="og:locale" content="ar_AR">
@@ -378,10 +379,9 @@ ${relatedHtml}
 <footer>
   <div>أوروبا بالعربية — أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد والرياضة في أوروبا.</div>
   <div class="footer-links">
-    <a href="/">الرئيسية</a>
-    <a href="/about">من نحن</a>
-    <a href="/privacy">سياسة الخصوصية</a>
-    <a href="/contact">اتصل بنا</a>
+    <a href="/about.html">من نحن</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/contact.html">اتصل بنا</a>
   </div>
   <div>جميع الحقوق محفوظة © 2026 أوروبا بالعربية</div>
 </footer>
@@ -404,12 +404,10 @@ function sharePage() {
 
 const urls = [
   `  <url><loc>${SITE_URL}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
-  ...articles
-    .filter((a) => a && a.slug)
-    .map(
-      (a) => `  <url><loc>${SITE_URL}/articles/${String(a.slug).trim()}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
-    )
+  ...validArticles.map(
+    (a) => `  <url><loc>${SITE_URL}/articles/${String(a.slug).trim()}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
+  )
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.resolve('sitemap.xml'), sitemap, 'utf8');
-console.log(`Built ${articles.length} articles and updated sitemap.xml`);
+console.log(`Built ${validArticles.length} articles and updated sitemap.xml`);
