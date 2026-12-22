@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Patch DV-2027 article
-        run: node scripts/patch-dv2027.mjs
       - run: node scripts/build.mjs
       - name: Commit generated files
         run: |
