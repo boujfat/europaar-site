@@ -7,7 +7,12 @@ on:
       - 'data/articles.json'
       - 'scripts/build.mjs'
   workflow_dispatch:
-
+      inputs:
+        patch:
+          description: 'اسم سكربت التعديل داخل scripts (اتركه فارغاً للبناء فقط)'
+          required: false
+          default: ''
+          
 concurrency:
   group: build-articles-${{ github.ref }}
   cancel-in-progress: false
