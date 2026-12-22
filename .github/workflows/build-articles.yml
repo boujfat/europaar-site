@@ -30,9 +30,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add articles sitemap.xml
+          git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "chore: rebuild articles"
-            git pull --rebase origin main
-            git push || (git pull --rebase origin main && git push)
+            git commit -m "chore: update DV-2027 and rebuild articles"
           fi
+          git pull --rebase --autostash origin main
+          git push
