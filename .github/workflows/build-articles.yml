@@ -28,6 +28,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Run article patch (optional)
+        env:
+          PATCH_FILE: ${{ inputs.patch }}
+        run: |
+          if [ -n "$PATCH_FILE" ]; then
+            node "scripts/$PATCH_FILE"
+          fi
+
       - run: node scripts/build.mjs
       - name: Commit generated files
         run: |
