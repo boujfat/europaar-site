@@ -8,6 +8,10 @@ on:
       - 'scripts/build.mjs'
   workflow_dispatch:
 
+concurrency:
+  group: build-articles-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
