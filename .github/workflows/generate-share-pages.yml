@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'index.html'
+      - 'data/articles.json'
       - '.github/workflows/generate-share-pages.yml'
   workflow_dispatch:
 
@@ -19,22 +19,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate share wrapper HTML files from index.html
+      - name: Generate share wrapper HTML files from data/articles.json
         run: |
           node -e '
           const fs = require("fs");
           const path = require("path");
-          const vm = require("vm");
 
-          const indexContent = fs.readFileSync("index.html", "utf8");
-          const match = indexContent.match(/const\s+articles\s*=\s*(\[[\s\S]*?\n\]);/);
-          if (!match) {
-            throw new Error("Could not find const articles = [...] in index.html");
-          }
-
-          const articles = vm.runInNewContext(match[1]);
+          const raw = fs.readFileSync("data/articles.json", "utf8");
+          const articles = JSON.parse(raw);
           if (!Array.isArray(articles) || !articles.length) {
-            throw new Error("Articles array is empty or invalid");
+            throw new Error("Articles JSON array is empty or invalid");
           }
 
           const outDir = path.join("share");
