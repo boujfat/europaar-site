@@ -36,6 +36,25 @@ for (const article of articles) {
   const config = TARGETS[article?.slug];
   if (!config) continue;
 
+  const alreadyExists = JSON.stringify(article.sections ?? '').includes(config.heading);
+  if (alreadyExists) continue;
+
+  if (Array.isArray(article.sections)) {
+    const sample = article.sections[0];
+    if (typeof sample === 'string') {
+      article.sections.push(`<h3>${config.heading}</h3><p>${config.text}</p>`);
+    } else {
+      article.sections.push({
+        heading: config.heading,
+        title: config.heading,
+        body: config.text,
+        text: config.text
+      });
+    }
+    updatedCount += 1;
+    continue;
+  }
+
   const field = ['html', 'body', 'content'].find((k) => typeof article[k] === 'string');
   if (!field) continue;
 
