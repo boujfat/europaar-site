@@ -55,6 +55,14 @@
       {
         "type": "p",
         "text": "المصادر: الاتحاد الأوروبي، لوموند، وكالة فرانس برس."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تستند هذه المادة إلى المعطيات المعلنة وقت التوقيع، وتبقى التفاصيل القطاعية والجداول الزمنية خاضعة للمصادقة والتنفيذ الرسمي."
       }
     ],
     "img": "images/eu-india-free-trade-agreement-2026.webp",
@@ -186,6 +194,14 @@
       {
         "type": "p",
         "text": "المصادر: المعطيات الرسمية المعلنة عقب توقيع الاتفاقيات بالرباط وبلاغات التعاون المالي المغربي الألماني."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تُعرض الأرقام والمحاور وفق البلاغات المعلنة عند التوقيع، ولا تُغني عن متابعة وثائق الصرف والتنفيذ الرسمية."
       }
     ],
     "img": "images/morocco-kfw-loans-2026.jpg",
@@ -332,6 +348,14 @@
       {
         "type": "p",
         "text": "المصادر: منشور «طنجة 24» وتقارير صحفية من بينها «هسبريس» و«الشرق للأخبار» و«مدار 21»."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تعكس هذه المادة السياق الدبلوماسي المعلن وقت إقرار التعيين في المجلس الوزاري."
       }
     ],
     "img": "images/morocco-ambassador-zainab-benthila-israel-2026.webp",
@@ -522,7 +546,7 @@
       }
     ],
     "img": "images/feijoo-spain-48-hour-residency-construction-2026.webp",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "chad-visa-free-africa-algeria-2027",
@@ -583,6 +607,14 @@
           "هل يشمل القرار المواطنين الجزائريين؟ نعم، الجزائريون ضمن مواطني الدول الإفريقية المشمولين بقرار الإعفاء من تأشيرة الدخول.",
           "هل يسمح الإعفاء من التأشيرة بالعمل أو الإقامة الدائمة تلقائياً؟ لا، فالقرار يسهّل الدخول للزيارات، بينما تخضع الإقامة الطويلة أو العمل للضوابط والتراخيص الرسمية المعتمدة."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تنظيمي"
+      },
+      {
+        "type": "p",
+        "text": "قد تتغير الضوابط الحدودية أو المتطلبات الصحية والوثائقية؛ يُنصح بمراجعة الجهات الرسمية قبل السفر."
       }
     ],
     "img": "images/chad-visa-free-africa-algeria-2027.webp",
@@ -654,6 +686,14 @@
           "ما مصير المطالب المدنية البالغة 100 ألف درهم؟ قضت المحكمة بعدم اختصاصها للبت فيها تبعاً للحكم بالبراءة.",
           "هل يكفي الاشتباه وحده لإصدار إدانة جنائية؟ لا، فالقضاء يبني أحكامه على اليقين والإثبات المعتبر قانوناً لا على مجرد الظن أو التداول الإعلامي."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه قانوني"
+      },
+      {
+        "type": "p",
+        "text": "تقدم هذه المادة قراءة إعلامية لحيثيات منشورة ولا تُعد استشارة قانونية أو حكماً على وقائع أخرى."
       }
     ],
     "img": "images/kenitra-court-ruling-2026.jpg",
@@ -736,6 +776,14 @@
           "لماذا لم يترشح المغرب لأي من هذه النسخ؟ لأن المغرب يركز حالياً على التحضيرات لاستضافة كأس العالم 2030 بعد تنظيمه نسخة كأس أمم إفريقيا 2025.",
           "من أبرز المنافسين على استضافة نسخة 2028؟ تتنافس إثيوبيا وملف مشترك في جنوب القارة الإفريقية، بينما تتحرك ليبيا لاحتضان إحدى نسختي 2031 أو 2033."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تبقى القرارات النهائية للاستضافة واللجان المقيّمة خاضعة لإعلانات الاتحاد الإفريقي لكرة القدم الرسمية."
       }
     ],
     "img": "images/caf-afcon-2028-2031-2033.webp",
@@ -827,10 +875,18 @@
           "هل يمكن تبديل رخصة منتهية الصلاحية أو موقوفة؟ لا، من الشروط الأساسية أن تكون الرخصة سارية المفعول وغير موقوفة أو ملغاة.",
           "ما أبرز خطأ يؤخر معالجة الملفات؟ اختلاف تهجئة الاسم بين الرخصة وبطاقة الإقامة، أو إرفاق ترجمة غير معتمدة."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تنظيمي"
+      },
+      {
+        "type": "p",
+        "text": "تختلف الرسوم والمواعيد والوثائق المطلوبة باختلاف الإدارة والاتفاقيات السارية؛ يُنصح بالتحقق عبر ANTS أو DGT."
       }
     ],
     "img": "images/driving-license-exchange-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "france-cheque-energie-2026-demande-31-decembre",
@@ -904,8 +960,8 @@
         ]
       }
     ],
-    "img": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800",
-    "fallbackImg": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+    "img": "images/logo.jpg",
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "trump-macron-le-pen-france-2027-election-immigration-debate",
@@ -977,10 +1033,18 @@
       {
         "type": "p",
         "text": "المصادر: موقع «بوليتيكو» (Politico)، فرانس 24، وكالات."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "ترصد هذه المادة سجالاً سياسياً وانتخابياً، ولا تعني تعديلاً تلقائياً في قوانين الهجرة أو الإقامة."
       }
     ],
     "img": "images/trump-macron-lepen-2027.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "real-betis-beats-atletico-madrid-6-5-ezzalzouli-winner-2026",
@@ -1048,10 +1112,18 @@
       {
         "type": "p",
         "text": "المصادر: معطيات الجولة 15 من الدوري الإسباني (LaLiga)، تقارير إعلامية رياضية."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تستند هذه التغطية إلى معطيات المباراة المنشورة في سياقها الرياضي العام."
       }
     ],
     "img": "images/real-betis-atletico-madrid-6-5-ezzalzouli.webp",
-    "fallbackImg": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "france-december-31-regularization-undocumented-workers-shortage-jobs-2026",
@@ -1135,10 +1207,18 @@
       {
         "type": "p",
         "text": "المصادر: TPE Actu (25 نوفمبر 2026)، Algérie360 (24 نوفمبر 2026)، ObservAlgérie (23 نوفمبر 2026)، المادة L.435-4 من CESEDA (قانون 26 يناير 2024)."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه قانوني"
+      },
+      {
+        "type": "p",
+        "text": "المعطيات الواردة إعلامية ولا تُعد استشارة قانونية فردية؛ يُنصح بمراجعة محامٍ أو جهة رسمية مختصة."
       }
     ],
     "img": "images/france-regularization-workers.webp",
-    "fallbackImg": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "san-sebastian-withdraws-world-cup-2030-costs-fifa-conditions",
@@ -1202,10 +1282,18 @@
       {
         "type": "p",
         "text": "المصادر: «الجزيرة اقتصاد»، وكالة الأنباء الإسبانية، تقارير إعلامية رياضية."
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تستند هذه المادة إلى المعطيات المعلنة حول الانسحاب، وتبقى الترتيبات النهائية خاضعة للجهات المنظمة."
       }
     ],
     "img": "images/san-sebastian-world-cup-2030-withdrawal.webp",
-    "fallbackImg": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "spain-mp-defends-immigrants-rejects-remigration-parliament-2026",
@@ -1269,10 +1357,18 @@
           "ما أبرز القطاعات التي تعتمد على اليد العاملة الأجنبية في إسبانيا؟ الفلاحة، البناء، السياحة، والخدمات.",
           "هل تغيّر الشعارات البرلمانية فوراً وضع المقيمين القانونيين؟ لا، فالإقامة والحقوق تخضع للدستور والقوانين السارية والمساطر الرسمية المعتمدة."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "تعكس هذه المادة مواقف برلمانية وسياسية متداولة، ولا تعني تغييراً فورياً في القوانين السارية."
       }
     ],
     "img": "images/spain-mp-remigration-debate-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "spain-pp-vox-government-formation-talks-program-priorities-2026",
@@ -1338,10 +1434,18 @@
           "من يشرف على المفاوضات؟ ألبرتو نونييث فييخو عن الحزب الشعبي وسانتياغو أباسكال عن حزب «فوكس».",
           "ما أبرز الملفات المدرجة في الأولويات؟ الضرائب والصناعة، دعم الفلاحة، تشديد سياسات الهجرة، السكن، والميزانيات السنوية."
         ]
+      },
+      {
+        "type": "h3",
+        "text": "تنبيه تحريري"
+      },
+      {
+        "type": "p",
+        "text": "ترصد هذه المادة معطيات المشاورات السياسية، ولا تمثل قرارات حكومية نهائية."
       }
     ],
     "img": "images/fijo-abascal-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "family-reunification-germany-france-2026-requirements-guide",
@@ -1435,7 +1539,7 @@
       }
     ],
     "img": "images/family-reunification-germany-france-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "renew-residence-card-spain-2026-documents-deadlines-guide",
@@ -1536,7 +1640,7 @@
       }
     ],
     "img": "images/spain-tie-renewal-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "unesco-morocco-algeria-zellige-cultural-heritage-2026",
@@ -1603,7 +1707,7 @@
       }
     ],
     "img": "images/zellige-unesco-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "europe-labor-market-demand-technical-logistics-skills-2026",
@@ -1679,7 +1783,7 @@
       }
     ],
     "img": "images/europe-labor-market-2026.png",
-    "fallbackImg": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "morocco-brazil-u17-world-cup-round-of-16-chile-4-1-saudi-2026",
@@ -1762,7 +1866,7 @@
       }
     ],
     "img": "images/morocco-u17-brazil-2026.webp",
-    "fallbackImg": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "vox-52-seats-spain-government-negotiations-immigration-2026",
@@ -1853,7 +1957,7 @@
       }
     ],
     "img": "images/vox-abascal-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "seasonal-wages-europe-2026",
@@ -1943,7 +2047,7 @@
       }
     ],
     "img": "images/seasonal-wages-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "spain-elections-nov-29-immigration-debate-2026",
@@ -2022,7 +2126,7 @@
       }
     ],
     "img": "images/sanchez-election-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "spain-debate-abascal-sanchez-morocco-world-cup-2030",
@@ -2105,7 +2209,7 @@
       }
     ],
     "img": "images/spain-debate-2026.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "europe-energy-market-green-transition-industry-2026",
@@ -2196,7 +2300,7 @@
         "text": "تقدّم هذه المادة قراءة تحليلية عامة لاتجاهات سوق الطاقة والتحول الأخضر في أوروبا، ولا تُعد استشارة استثمارية أو مالية أو بديلاً عن التقارير التنظيمية والأسعار الفعلية الصادرة عن الجهات المختصة في كل دولة."
       }
     ],
-    "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800"
+    "img": "images/logo.jpg"
   },
   {
     "slug": "housing-rent-major-european-cities-contracts-rights-2026",
@@ -3028,7 +3132,7 @@
       }
     ],
     "img": "images/tas-can2025.jpg",
-    "fallbackImg": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"
+    "fallbackImg": "images/logo.jpg"
   },
   {
     "slug": "ryad-mezzour-morocco-competes-europe-migration-challenges-2026",
