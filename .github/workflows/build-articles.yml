@@ -7,12 +7,12 @@ on:
       - 'data/articles.json'
       - 'scripts/build.mjs'
   workflow_dispatch:
-      inputs:
-        patch:
-          description: 'اسم سكربت التعديل داخل scripts (اتركه فارغاً للبناء فقط)'
-          required: false
-          default: ''
-          
+    inputs:
+      patch:
+        description: 'اسم سكربت التعديل داخل scripts (اتركه فارغاً للبناء فقط)'
+        required: false
+        default: ''
+
 concurrency:
   group: build-articles-${{ github.ref }}
   cancel-in-progress: false
@@ -35,8 +35,9 @@ jobs:
           if [ -n "$PATCH_FILE" ]; then
             node "scripts/$PATCH_FILE"
           fi
-
       - run: node scripts/build.mjs
+      - name: Audit articles
+        run: node scripts/audit-articles.mjs
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
