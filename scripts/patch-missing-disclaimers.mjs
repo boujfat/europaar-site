@@ -36,32 +36,20 @@ for (const article of articles) {
   const config = TARGETS[article?.slug];
   if (!config) continue;
 
-  const alreadyExists = JSON.stringify(article.sections ?? '').includes(config.heading);
-  if (alreadyExists) continue;
-
-  if (Array.isArray(article.sections)) {
-    const sample = article.sections[0];
-    if (typeof sample === 'string') {
-      article.sections.push(`<h3>${config.heading}</h3><p>${config.text}</p>`);
-    } else {
-      article.sections.push({
-        heading: config.heading,
-        title: config.heading,
-        body: config.text,
-        text: config.text
-      });
-    }
-    updatedCount += 1;
-    continue;
+  if (!Array.isArray(article.sections)) {
+    article.sections = [];
   }
 
-  const field = ['html', 'body', 'content'].find((k) => typeof article[k] === 'string');
-  if (!field) continue;
+  const hasDisclaimerH3 = article.sections.some(
+    (s) => s && typeof s === 'object' && s.type === 'h3' && /(تنبيه|إخلاء)/.test(s.text || '')
+  );
 
-  const block = `\n<h3>${config.heading}</h3>\n<p>${config.text}</p>`;
-  if (article[field].includes(`<h3>${config.heading}</h3>`)) continue;
+  if (hasDisclaimerH3) continue;
 
-  article[field] = `${article[field].trim()}${block}\n`;
+  article.sections.push(
+    { type: 'h3', text: config.heading },
+    { type: 'p', text: config.text }
+  );
   updatedCount += 1;
 }
 
