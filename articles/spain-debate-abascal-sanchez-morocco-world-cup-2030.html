@@ -132,8 +132,15 @@ header {
   border-radius: 20px;
   font-weight: 700;
 }
-.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; }
+.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
 .article-content p { margin: 0 0 16px; }
+.article-content a {
+  color: var(--light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.article-content a:hover { color: var(--accent); }
 .article-content h3 {
   color: var(--light);
   font-size: 18.5px;
