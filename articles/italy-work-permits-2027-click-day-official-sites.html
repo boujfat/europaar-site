@@ -132,8 +132,15 @@ header {
   border-radius: 20px;
   font-weight: 700;
 }
-.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; }
+.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
 .article-content p { margin: 0 0 16px; }
+.article-content a {
+  color: var(--light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.article-content a:hover { color: var(--accent); }
 .article-content h3 {
   color: var(--light);
   font-size: 18.5px;
@@ -263,10 +270,10 @@ footer { padding: 28px 5%; text-align: center; background: #101a32; color: var(-
 <p>لتجنب الوسطاء غير الموثوقين، توفر المؤسسات الأوروبية والإيطالية منصات رسمية ومجانية تماماً لعرض الوظائف والتواصل المباشر مع أصحاب العمل:</p>
 
 <ul>
-  <li>بوابة EURES (eures.europa.eu): البوابة الأوروبية الرسمية للتشغيل، وتضم عروض عمل في إيطاليا إلى جانب مستشارين مجانيين لتوجيه الباحثين عن عمل.</li>
-  <li>منصة SIISL (siisl.lavoro.gov.it): المنصة الرسمية لوزارة العمل الإيطالية لتصفح عروض العمل ورفع السيرة الذاتية.</li>
-  <li>مراكز التشغيل العمومية (Centri per l'impiego): المكاتب الرسمية المتوفرة في كل جهة إيطالية لربط الشركات بالباحثين عن عمل.</li>
-  <li>بوابة Integrazione Migranti (integrazionemigranti.gov.it): البوابة الرسمية للحكومة الإيطالية الخاصة بالمهاجرين ومعلومات الإدماج والعمل.</li>
+  <li>بوابة EURES (<a href="https://eures.europa.eu" target="_blank" rel="noopener noreferrer">eures.europa.eu</a>): البوابة الأوروبية الرسمية للتشغيل، وتضم عروض عمل في إيطاليا إلى جانب مستشارين مجانيين لتوجيه الباحثين عن عمل.</li>
+  <li>منصة SIISL (<a href="https://siisl.lavoro.gov.it" target="_blank" rel="noopener noreferrer">siisl.lavoro.gov.it</a>): المنصة الرسمية لوزارة العمل الإيطالية لتصفح عروض العمل ورفع السيرة الذاتية.</li>
+  <li>مراكز التشغيل العمومية (<a href="https://www.lavoro.gov.it" target="_blank" rel="noopener noreferrer">Centri per l'impiego</a>): المكاتب الرسمية المتوفرة في كل جهة إيطالية لربط الشركات بالباحثين عن عمل.</li>
+  <li>بوابة Integrazione Migranti (<a href="https://integrazionemigranti.gov.it" target="_blank" rel="noopener noreferrer">integrazionemigranti.gov.it</a>): البوابة الرسمية للحكومة الإيطالية الخاصة بالمهاجرين ومعلومات الإدماج والعمل.</li>
 </ul>
 
 <h3>تحذير مهم: كيف تتفادى عمليات النصب وبيع «عقود العمل»؟</h3>
