@@ -12,12 +12,32 @@ const articles = Array.isArray(raw) ? raw : (raw.articles || []);
 
 fs.mkdirSync(outDir, { recursive: true });
 
+const OFFICIAL_LINKS = [
+  { pattern: 'eures.europa.eu', url: 'https://eures.europa.eu' },
+  { pattern: 'siisl.lavoro.gov.it', url: 'https://siisl.lavoro.gov.it' },
+  { pattern: 'integrazionemigranti.gov.it', url: 'https://integrazionemigranti.gov.it' },
+  { pattern: 'lavoro.gov.it', url: 'https://www.lavoro.gov.it' }
+];
+
 const escapeHtml = (s = '') =>
   String(s)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+
+const linkifyEscapedText = (escapedText = '') => {
+  let out = escapedText;
+  for (const { pattern, url } of OFFICIAL_LINKS) {
+    const escapedPattern = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(?<!href=")(?<!>)(?:https?:\\/\\/)?${escapedPattern}(?!<\\/a>)`, 'gi');
+    out = out.replace(
+      regex,
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${pattern}</a>`
+    );
+  }
+  return out;
+};
 
 const toSiteImgSrc = (img, fallback = '/images/logo.jpg') => {
   const candidate = String(img || fallback || '/images/logo.jpg').trim();
@@ -37,6 +57,16 @@ const formatArabicDate = (value = '') => {
   }).format(d);
 };
 
+const toIsoDate = (value = '') => {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+};
+
+const normalizeComparableText = (text = '') =>
+  String(text).replace(/\s+/g, ' ').trim();
+
 const estimateReadMinutes = (art) => {
   const parts = [art.title || '', art.desc || ''];
   for (const sec of art.sections || []) {
@@ -48,18 +78,41 @@ const estimateReadMinutes = (art) => {
   return Math.max(1, Math.round(words / 180));
 };
 
-const renderSections = (sections = []) =>
-  (sections || [])
-    .map((sec) => {
-      if (!sec) return '';
-      if (sec.type === 'h3') return `<h3>${escapeHtml(sec.text || '')}</h3>`;
-      if (sec.type === 'ul' && Array.isArray(sec.items)) {
-        return `<ul>\n${sec.items.map((item) => `  <li>${escapeHtml(item)}</li>`).join('\n')}\n</ul>`;
+const renderSections = (sections = []) => {
+  const blocks = [];
+  let prevParagraphNorm = '';
+
+  for (const sec of sections || []) {
+    if (!sec) continue;
+
+    if (sec.type === 'h3') {
+      const heading = normalizeComparableText(sec.text || '');
+      if (!heading) continue;
+      blocks.push(`<h3>${escapeHtml(heading)}</h3>`);
+      continue;
+    }
+
+    if (sec.type === 'ul' && Array.isArray(sec.items)) {
+      const itemsHtml = sec.items
+        .map((item) => normalizeComparableText(item))
+        .filter(Boolean)
+        .map((item) => `  <li>${linkifyEscapedText(escapeHtml(item))}</li>`)
+        .join('\n');
+      if (itemsHtml) {
+        blocks.push(`<ul>\n${itemsHtml}\n</ul>`);
       }
-      return sec.text ? `<p>${escapeHtml(sec.text)}</p>` : '';
-    })
-    .filter(Boolean)
-    .join('\n\n');
+      prevParagraphNorm = '';
+      continue;
+    }
+
+    const pText = normalizeComparableText(sec.text || '');
+    if (!pText || pText === prevParagraphNorm) continue;
+    prevParagraphNorm = pText;
+    blocks.push(`<p>${linkifyEscapedText(escapeHtml(pText))}</p>`);
+  }
+
+  return blocks.join('\n\n');
+};
 
 const getRelatedArticles = (current, all) => {
   const others = all.filter((a) => a && a.slug && a.slug !== current.slug);
@@ -258,8 +311,15 @@ header {
   border-radius: 20px;
   font-weight: 700;
 }
-.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; }
+.article-content { color: #dce5f7; font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
 .article-content p { margin: 0 0 16px; }
+.article-content a {
+  color: var(--light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.article-content a:hover { color: var(--accent); }
 .article-content h3 {
   color: var(--light);
   font-size: 18.5px;
@@ -404,9 +464,12 @@ function sharePage() {
 
 const urls = [
   `  <url><loc>${SITE_URL}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
-  ...validArticles.map(
-    (a) => `  <url><loc>${SITE_URL}/articles/${String(a.slug).trim()}.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`
-  )
+  ...validArticles.map((a) => {
+    const slug = String(a.slug).trim();
+    const lastmod = toIsoDate(a.publishedAt || '');
+    const lastmodTag = lastmod ? `<lastmod>${lastmod}</lastmod>` : '';
+    return `  <url><loc>${SITE_URL}/articles/${slug}.html</loc>${lastmodTag}<changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+  })
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.resolve('sitemap.xml'), sitemap, 'utf8');
