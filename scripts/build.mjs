@@ -439,9 +439,9 @@ ${relatedHtml}
 <footer>
   <div>أوروبا بالعربية — أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد والرياضة في أوروبا.</div>
   <div class="footer-links">
-    <a href="/about.html">من نحن</a>
-    <a href="/privacy.html">سياسة الخصوصية</a>
-    <a href="/contact.html">اتصل بنا</a>
+    <a href="/about">من نحن</a>
+    <a href="/privacy">سياسة الخصوصية</a>
+    <a href="/contact">اتصل بنا</a>
   </div>
   <div>جميع الحقوق محفوظة © 2026 أوروبا بالعربية</div>
 </footer>
@@ -464,6 +464,9 @@ function sharePage() {
 
 const urls = [
   `  <url><loc>${SITE_URL}/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>`,
+  `  <url><loc>${SITE_URL}/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+  `  <url><loc>${SITE_URL}/privacy</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+  `  <url><loc>${SITE_URL}/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
   ...validArticles.map((a) => {
     const slug = String(a.slug).trim();
     const lastmod = toIsoDate(a.publishedAt || '');
