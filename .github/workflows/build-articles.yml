@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/articles.json'
       - 'scripts/build.mjs'
+      - 'scripts/patch-ecb-faq.mjs'
   workflow_dispatch:
     inputs:
       patch:
@@ -43,10 +44,10 @@ jobs:
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update DV-2027 and rebuild articles"
+            git commit -m "chore: rebuild articles and sitemap"
           fi
           git pull --rebase --autostash origin main
           git push
