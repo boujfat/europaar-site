@@ -392,7 +392,7 @@ function normalizeArabic(text) {
   return (text || '').toLowerCase().replace(/[أإآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[\u064B-\u065F\u0670]/g, '');
 }
 function escapeHtml(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function escapeRegExp(str) { return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function highlightQuery(text, query) {
@@ -550,11 +550,12 @@ function renderFeaturedLatest() {
   }
   sectionEl.style.display = 'block';
   const latest = articles[0];
-  const href = getArticlePath(latest, 0);
-  const onErr = latest.fallbackImg ? `onerror="this.onerror=null;this.src='${latest.fallbackImg}'"` : '';
+  const href = escapeHtml(getArticlePath(latest, 0));
+  const imgSrc = escapeHtml(latest.img || 'images/logo.jpg');
+  const fallbackSrc = escapeHtml(latest.fallbackImg || 'images/logo.jpg');
   containerEl.innerHTML = `
     <article class="featured-card" onclick="window.location.href='${href}'">
-      <img src="${latest.img}" ${onErr} alt="${escapeHtml(latest.title)}">
+      <img src="${imgSrc}" data-fallback="${fallbackSrc}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}" alt="${escapeHtml(latest.title)}">
       <div class="featured-card-body">
         <div>
           <div class="featured-badge-row">
@@ -596,13 +597,14 @@ function render(list) {
 
   grid.innerHTML = displayList.map(a => {
     const realIndex = articles.indexOf(a);
-    const href = getArticlePath(a, realIndex);
-    const onErr = a.fallbackImg ? `onerror="this.onerror=null;this.src='${a.fallbackImg}'"` : '';
+    const href = escapeHtml(getArticlePath(a, realIndex));
+    const imgSrc = escapeHtml(a.img || 'images/logo.jpg');
+    const fallbackSrc = escapeHtml(a.fallbackImg || 'images/logo.jpg');
     const titleHtml = isSearchMode ? highlightQuery(a.title, rawQuery) : escapeHtml(a.title);
     const snippetHtml = isSearchMode ? highlightQuery(getSearchSnippet(a, rawQuery), rawQuery) : escapeHtml(getSearchSnippet(a, rawQuery));
     return `
       <article class="card" onclick="window.location.href='${href}'">
-        <img src="${a.img}" ${onErr} alt="${escapeHtml(a.title)}" loading="lazy">
+        <img src="${imgSrc}" data-fallback="${fallbackSrc}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}" alt="${escapeHtml(a.title)}" loading="lazy">
         <div class="card-content">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <span class="category">${escapeHtml(a.cat)}</span>
