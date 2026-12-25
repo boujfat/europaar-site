@@ -5,6 +5,13 @@ const ARTICLES_PATH = path.resolve('data/articles.json');
 const NEW_ARTICLES_PATH = path.resolve('data/new-articles.json');
 const MIN_WORDS = 380;
 const REQUIRED_FIELDS = ['slug', 'cat', 'title', 'publishedAt', 'desc', 'sections', 'img', 'fallbackImg'];
+const VALID_CATEGORIES = new Set([
+  'الهجرة والإقامة',
+  'العمل',
+  'السياسة والاقتصاد',
+  'الرياضة',
+  'المجتمع'
+]);
 
 const countWords = (article) => {
   const parts = [];
@@ -28,8 +35,23 @@ const hasValidDisclaimer = (sections) => {
   return h3Ok && pOk;
 };
 
+const auditExistingArticles = (articles) => {
+  const warnings = [];
+  for (const a of articles) {
+    const missing = REQUIRED_FIELDS.filter((f) => a?.[f] === undefined || a?.[f] === null || a?.[f] === '');
+    if (missing.length) warnings.push({ slug: a?.slug || '(no-slug)', issue: `missing:${missing.join(',')}` });
+    if (a?.cat && !VALID_CATEGORIES.has(a.cat)) {
+      warnings.push({ slug: a?.slug || '(no-slug)', issue: `invalid_cat:${a.cat}` });
+    }
+  }
+  if (warnings.length) {
+    console.warn(JSON.stringify({ existingWarnings: warnings }, null, 2));
+  }
+};
+
 const rawArticles = JSON.parse(fs.readFileSync(ARTICLES_PATH, 'utf8'));
 const articles = Array.isArray(rawArticles) ? rawArticles : rawArticles.articles;
+auditExistingArticles(articles);
 
 if (!fs.existsSync(NEW_ARTICLES_PATH)) {
   console.error('Missing data/new-articles.json');
@@ -50,6 +72,10 @@ for (const item of incoming) {
     if (item?.[field] === undefined || item?.[field] === null || item?.[field] === '') {
       reasons.push(`missing_${field}`);
     }
+  }
+
+  if (item?.cat && !VALID_CATEGORIES.has(item.cat)) {
+    reasons.push(`invalid_cat(${item.cat})`);
   }
 
   if (item?.slug && existingSlugs.has(item.slug)) {
