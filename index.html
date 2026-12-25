@@ -203,44 +203,44 @@ footer p { margin: 6px 0 0; }
     <span>🌐 الصفحة الإخبارية الرسمية</span>
   </div>
   <div class="main-header">
-    <button class="menu-btn" id="menuToggleBtn" type="button" onclick="toggleMenu()" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-    <a href="/" class="brand-center" onclick="goHome(event)" aria-label="العودة إلى الصفحة الرئيسية">
+    <button class="menu-btn" id="menuToggleBtn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <a href="/" class="brand-center" data-home-link aria-label="العودة إلى الصفحة الرئيسية">
       <h1>أوروبا <span>بالعربية</span></h1>
     </a>
-    <a href="/" onclick="goHome(event)" aria-label="شعار أوروبا بالعربية" class="logo-icon">
+    <a href="/" data-home-link aria-label="شعار أوروبا بالعربية" class="logo-icon">
       <img id="brandLogoImg" src="images/logo.jpg" alt="شعار أوروبا بالعربية">
     </a>
   </div>
   <div class="cat-bar" id="catBar" aria-label="الأقسام الرئيسية">
-    <button type="button" class="cat-pill active" data-cat="الكل" onclick="filterNews('الكل',this,true)">الرئيسية</button>
-    <button type="button" class="cat-pill" data-cat="الهجرة والإقامة" onclick="filterNews('الهجرة والإقامة',this,true)">الهجرة والإقامة</button>
-    <button type="button" class="cat-pill" data-cat="العمل" onclick="filterNews('العمل',this,true)">العمل</button>
-    <button type="button" class="cat-pill" data-cat="السياسة والاقتصاد" onclick="filterNews('السياسة والاقتصاد',this,true)">السياسة والاقتصاد</button>
-    <button type="button" class="cat-pill" data-cat="الرياضة" onclick="filterNews('الرياضة',this,true)">الرياضة</button>
-    <button type="button" class="cat-pill" data-cat="المجتمع" onclick="filterNews('المجتمع',this,true)">المجتمع</button>
+    <button type="button" class="cat-pill active" data-cat="الكل">الرئيسية</button>
+    <button type="button" class="cat-pill" data-cat="الهجرة والإقامة">الهجرة والإقامة</button>
+    <button type="button" class="cat-pill" data-cat="العمل">العمل</button>
+    <button type="button" class="cat-pill" data-cat="السياسة والاقتصاد">السياسة والاقتصاد</button>
+    <button type="button" class="cat-pill" data-cat="الرياضة">الرياضة</button>
+    <button type="button" class="cat-pill" data-cat="المجتمع">المجتمع</button>
   </div>
   <div class="drawer-menu" id="drawerMenu">
     <div class="drawer-search-box">
       <label class="drawer-search-label" for="search">ابحث في أوروبا بالعربية</label>
-      <form class="drawer-search-pill" onsubmit="event.preventDefault(); submitDrawerSearch();">
+      <form class="drawer-search-pill" id="drawerSearchForm">
         <button type="submit" class="drawer-search-go" aria-label="تنفيذ البحث">🔍</button>
-        <input class="drawer-search-input" id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث..." oninput="handleSearchInput()" onchange="handleSearchInput()">
-        <button class="drawer-search-clear" id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="مسح البحث">✕</button>
+        <input class="drawer-search-input" id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث...">
+        <button class="drawer-search-clear" id="clearSearchBtn" type="button" aria-label="مسح البحث">✕</button>
       </form>
     </div>
     <div class="drawer-title">التصنيفات</div>
     <nav class="drawer-nav" id="nav">
-      <button id="allNewsBtn" class="active" data-cat="الكل" onclick="filterNews('الكل',this,true)">جميع الأخبار</button>
-      <button data-cat="الهجرة والإقامة" onclick="filterNews('الهجرة والإقامة',this,true)">الهجرة والإقامة</button>
-      <button data-cat="العمل" onclick="filterNews('العمل',this,true)">العمل</button>
-      <button data-cat="السياسة والاقتصاد" onclick="filterNews('السياسة والاقتصاد',this,true)">السياسة والاقتصاد</button>
-      <button data-cat="الرياضة" onclick="filterNews('الرياضة',this,true)">الرياضة</button>
-      <button data-cat="المجتمع" onclick="filterNews('المجتمع',this,true)">المجتمع</button>
+      <button id="allNewsBtn" class="active" data-cat="الكل">جميع الأخبار</button>
+      <button data-cat="الهجرة والإقامة">الهجرة والإقامة</button>
+      <button data-cat="العمل">العمل</button>
+      <button data-cat="السياسة والاقتصاد">السياسة والاقتصاد</button>
+      <button data-cat="الرياضة">الرياضة</button>
+      <button data-cat="المجتمع">المجتمع</button>
     </nav>
   </div>
 </header>
 
-<div class="breaking" onclick="openArticleBySlug('chad-visa-free-africa-algeria-2027')">
+<div class="breaking" data-slug="chad-visa-free-africa-algeria-2027">
   <span class="breaking-badge">⚡ عاجل</span>
   <div class="ticker-wrap">
     <div class="ticker-track">
@@ -264,19 +264,19 @@ footer p { margin: 6px 0 0; }
     <span>أخبار مختارة</span>
   </div>
   <div class="sidebox" id="trendingBox">
-    <div class="trend" onclick="openArticleBySlug('feijoo-spain-48-hour-residency-construction-workers-promise-2026')">
+    <div class="trend" data-slug="feijoo-spain-48-hour-residency-construction-workers-promise-2026">
       <span class="number">1</span>
       <p>فيخو يعد بمنح الإقامة خلال 48 ساعة للعمال الأجانب في قطاع البناء بإسبانيا.. تنبيه قانوني مهم بأن الأمر مجرد وعد سياسي وليس قانوناً سارياً!</p>
     </div>
-    <div class="trend" onclick="openArticleBySlug('morocco-court-ruling-proof-standards-article-493-2026')">
+    <div class="trend" data-slug="morocco-court-ruling-proof-standards-article-493-2026">
       <span class="number">2</span>
       <p>حكم قضائي بالقنيطرة يعيد النقاش حول معايير الإثبات القانونية في الفصل 493 من القانون الجنائي</p>
     </div>
-    <div class="trend" onclick="openArticleBySlug('caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026')">
+    <div class="trend" data-slug="caf-afcon-2028-2031-2033-bidding-deadline-morocco-algeria-2026">
       <span class="number">3</span>
       <p>إغلاق باب الترشح لاستضافة نسخ كأس أمم إفريقيا 2028 و2031 و2033.. غياب المغرب والجزائر عن السباق القاري</p>
     </div>
-    <div class="trend" onclick="openArticleBySlug('exchange-driving-license-france-spain-2026-guide')">
+    <div class="trend" data-slug="exchange-driving-license-france-spain-2026-guide">
       <span class="number">4</span>
       <p>دليلك العملي لتبادل رخصة السياقة المغربية والتونسية والجزائرية في فرنسا وإسبانيا: الشروط والآجال القانونية</p>
     </div>
@@ -296,34 +296,34 @@ footer p { margin: 6px 0 0; }
     <div class="filter-selects">
       <div class="custom-dropdown" id="catDropdown">
         <input type="hidden" id="searchCatFilter" value="الكل">
-        <button type="button" class="custom-dropdown-btn" onclick="toggleCustomDropdown('catDropdown', event)" aria-expanded="false">
+        <button type="button" class="custom-dropdown-btn" aria-expanded="false">
           <span id="catDropdownLabel">التصنيف: الكل</span>
           <span>▼</span>
         </button>
         <div class="custom-dropdown-menu" role="menu">
-          <button type="button" class="custom-dropdown-item selected" data-value="الكل" data-label="التصنيف: الكل" onclick="selectCustomOption('catDropdown', this)"><span>التصنيف: الكل</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="الهجرة والإقامة" data-label="التصنيف: الهجرة والإقامة" onclick="selectCustomOption('catDropdown', this)"><span>الهجرة والإقامة</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="العمل" data-label="التصنيف: العمل" onclick="selectCustomOption('catDropdown', this)"><span>العمل</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="السياسة والاقتصاد" data-label="التصنيف: السياسة والاقتصاد" onclick="selectCustomOption('catDropdown', this)"><span>السياسة والاقتصاد</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="الرياضة" data-label="التصنيف: الرياضة" onclick="selectCustomOption('catDropdown', this)"><span>الرياضة</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="المجتمع" data-label="التصنيف: المجتمع" onclick="selectCustomOption('catDropdown', this)"><span>المجتمع</span></button>
+          <button type="button" class="custom-dropdown-item selected" data-value="الكل" data-label="التصنيف: الكل"><span>التصنيف: الكل</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="الهجرة والإقامة" data-label="التصنيف: الهجرة والإقامة"><span>الهجرة والإقامة</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="العمل" data-label="التصنيف: العمل"><span>العمل</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="السياسة والاقتصاد" data-label="التصنيف: السياسة والاقتصاد"><span>السياسة والاقتصاد</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="الرياضة" data-label="التصنيف: الرياضة"><span>الرياضة</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="المجتمع" data-label="التصنيف: المجتمع"><span>المجتمع</span></button>
         </div>
       </div>
 
       <div class="custom-dropdown" id="sortDropdown">
         <input type="hidden" id="searchSortSelect" value="relevance">
-        <button type="button" class="custom-dropdown-btn" onclick="toggleCustomDropdown('sortDropdown', event)" aria-expanded="false">
+        <button type="button" class="custom-dropdown-btn" aria-expanded="false">
           <span id="sortDropdownLabel">⇅ الترتيب: ذات صلة / الأحدث</span>
           <span>▼</span>
         </button>
         <div class="custom-dropdown-menu" role="menu">
-          <button type="button" class="custom-dropdown-item selected" data-value="relevance" data-label="⇅ الترتيب: ذات صلة / الأحدث" onclick="selectCustomOption('sortDropdown', this)"><span>⇅ الترتيب: ذات صلة / الأحدث</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="newest" data-label="🕒 الأحدث أولاً" onclick="selectCustomOption('sortDropdown', this)"><span>🕒 الأحدث أولاً</span></button>
-          <button type="button" class="custom-dropdown-item" data-value="oldest" data-label="⏳ الأقدم أولاً" onclick="selectCustomOption('sortDropdown', this)"><span>⏳ الأقدم أولاً</span></button>
+          <button type="button" class="custom-dropdown-item selected" data-value="relevance" data-label="⇅ الترتيب: ذات صلة / الأحدث"><span>⇅ الترتيب: ذات صلة / الأحدث</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="newest" data-label="🕒 الأحدث أولاً"><span>🕒 الأحدث أولاً</span></button>
+          <button type="button" class="custom-dropdown-item" data-value="oldest" data-label="⏳ الأقدم أولاً"><span>⏳ الأقدم أولاً</span></button>
         </div>
       </div>
 
-      <button type="button" class="reset-search-btn" onclick="clearSearch()">إلغاء البحث</button>
+      <button type="button" class="reset-search-btn" id="resetSearchBtn">إلغاء البحث</button>
     </div>
     <div class="search-meta-info" id="searchResultsSummary"></div>
   </div>
@@ -339,7 +339,7 @@ footer p { margin: 6px 0 0; }
     <div class="newsletter-icon">✈️</div>
     <h2>النشرة الإخبارية لأوروبا</h2>
     <p>اشترك ليصلك ملخص الأخبار والتحديثات الأوروبية أولاً بأول. (يمكنك مراسلتنا مباشرة عبر <a href="mailto:europaarabi@gmail.com">europaarabi@gmail.com</a>).</p>
-    <form onsubmit="subscribe(event)">
+    <form id="newsletterForm">
       <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
       <button type="submit">اشترك الآن</button>
     </form>
@@ -352,7 +352,7 @@ footer p { margin: 6px 0 0; }
   </div>
 </main>
 
-<button type="button" class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة إلى الأعلى">↑</button>
+<button type="button" class="back-to-top" id="backToTopBtn" aria-label="العودة إلى الأعلى">↑</button>
 
 <footer>
   <h2>أوروبا بالعربية</h2>
@@ -588,17 +588,13 @@ function renderFeaturedLatest() {
         <div class="meta">
           <span>🕒 ${escapeHtml(formatPublishTime(latest))}</span>
           <div class="card-actions-inline">
-            <button type="button" class="mini-copy-btn" onclick="copyArticleLinkByIndex(event, 0, this)">نسخ الرابط</button>
+            <button type="button" class="mini-copy-btn" data-copy-index="0">نسخ الرابط</button>
             <span class="open-article">قراءة المقال ←</span>
           </div>
         </div>
       </div>
     </article>`;
   attachFallbackHandlers(containerEl);
-  containerEl.querySelector('.featured-card')?.addEventListener('click', e => {
-    if (e.target.closest('button')) return;
-    window.location.href = getArticlePath(latest, 0);
-  });
 }
 
 function render(list) {
@@ -640,7 +636,7 @@ function render(list) {
           <div class="meta">
             <span>🕒 ${escapeHtml(formatPublishTime(a))}</span>
             <div class="card-actions-inline">
-              <button type="button" class="mini-copy-btn" onclick="copyArticleLinkByIndex(event, ${realIndex}, this)">نسخ الرابط</button>
+              <button type="button" class="mini-copy-btn" data-copy-index="${realIndex}">نسخ الرابط</button>
               <span class="open-article">قراءة ←</span>
             </div>
           </div>
@@ -649,14 +645,6 @@ function render(list) {
   }).join('');
   attachFallbackHandlers(grid);
 }
-
-document.getElementById('newsGrid').addEventListener('click', e => {
-  if (e.target.closest('button')) return;
-  const card = e.target.closest('.card');
-  if (!card) return;
-  const idx = Number(card.dataset.index);
-  if (!Number.isNaN(idx) && articles[idx]) window.location.href = getArticlePath(articles[idx], idx);
-});
 
 function filterNews(cat, btn, shouldScroll = false) {
   currentCategory = cat;
@@ -694,8 +682,7 @@ function openArticleBySlug(slug) {
   window.location.href = `articles/${encodeURIComponent(clean)}.html`;
 }
 
-function copyArticleLinkByIndex(e, index, btnEl) {
-  if (e) e.stopPropagation();
+function copyArticleLinkByIndex(index, btnEl) {
   const item = articles[index];
   if (!item) return;
   const textToCopy = `${item.title}\n${getArticleUrl(item, index)}`;
@@ -728,6 +715,78 @@ function showToast(msg) {
   window.__eaToastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
+function bindStaticEvents() {
+  document.getElementById('menuToggleBtn')?.addEventListener('click', () => toggleMenu());
+  document.querySelectorAll('[data-home-link]').forEach(link => link.addEventListener('click', goHome));
+
+  const bindCategoryContainer = id => {
+    document.getElementById(id)?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cat]');
+      if (!btn) return;
+      filterNews(btn.getAttribute('data-cat'), btn, true);
+    });
+  };
+  bindCategoryContainer('catBar');
+  bindCategoryContainer('nav');
+
+  document.getElementById('drawerSearchForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    submitDrawerSearch();
+  });
+  const searchInput = document.getElementById('search');
+  searchInput?.addEventListener('input', handleSearchInput);
+  searchInput?.addEventListener('change', handleSearchInput);
+  document.getElementById('clearSearchBtn')?.addEventListener('click', clearSearch);
+  document.getElementById('resetSearchBtn')?.addEventListener('click', clearSearch);
+
+  document.querySelector('.breaking')?.addEventListener('click', () => {
+    openArticleBySlug('chad-visa-free-africa-algeria-2027');
+  });
+
+  document.getElementById('trendingBox')?.addEventListener('click', e => {
+    const trend = e.target.closest('.trend[data-slug]');
+    if (trend) openArticleBySlug(trend.getAttribute('data-slug'));
+  });
+
+  document.querySelectorAll('.custom-dropdown').forEach(dropdown => {
+    dropdown.querySelector('.custom-dropdown-btn')?.addEventListener('click', e => {
+      toggleCustomDropdown(dropdown.id, e);
+    });
+    dropdown.querySelector('.custom-dropdown-menu')?.addEventListener('click', e => {
+      const item = e.target.closest('.custom-dropdown-item');
+      if (item) selectCustomOption(dropdown.id, item);
+    });
+  });
+
+  document.getElementById('featuredLatestContainer')?.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy-index]');
+    if (copyBtn) {
+      copyArticleLinkByIndex(Number(copyBtn.getAttribute('data-copy-index')), copyBtn);
+      return;
+    }
+    if (e.target.closest('.featured-card') && articles[0]) {
+      window.location.href = getArticlePath(articles[0], 0);
+    }
+  });
+
+  document.getElementById('newsGrid')?.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy-index]');
+    if (copyBtn) {
+      copyArticleLinkByIndex(Number(copyBtn.getAttribute('data-copy-index')), copyBtn);
+      return;
+    }
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const idx = Number(card.dataset.index);
+    if (!Number.isNaN(idx) && articles[idx]) window.location.href = getArticlePath(articles[idx], idx);
+  });
+
+  document.getElementById('newsletterForm')?.addEventListener('submit', subscribe);
+  document.getElementById('backToTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 const logoImg = document.getElementById('brandLogoImg');
 if (logoImg) {
   logoImg.addEventListener('error', () => {
@@ -737,6 +796,7 @@ if (logoImg) {
 
 document.getElementById('date').textContent = new Date().toLocaleDateString('ar', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 document.getElementById('year').textContent = new Date().getFullYear();
+bindStaticEvents();
 
 (async function initSite() {
   try {
