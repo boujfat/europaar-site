@@ -5,13 +5,18 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 
-const INPUT_JSON = path.join(ROOT_DIR, "articles_3.json");
+const DATA_DIR = path.join(ROOT_DIR, "data");
+const ARTICLES_JSON = path.join(DATA_DIR, "articles.json");
+const NEW_ARTICLES_JSON = path.join(DATA_DIR, "new-articles.json");
+const NORMALIZED_JSON = path.join(DATA_DIR, "articles.normalized.json");
 const OUT_DIR = path.join(ROOT_DIR, "dist-articles");
-const NORMALIZED_JSON = path.join(ROOT_DIR, "articles_3.normalized.json");
 
 function normalizeImgPath(imgPath = "") {
   const trimmed = String(imgPath).trim();
   if (!trimmed) return "";
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
   return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
 }
 
@@ -67,25 +72,41 @@ function renderArticleHtml(article) {
 `;
 }
 
-async function main() {
-  const raw = await fs.readFile(INPUT_JSON, "utf8");
-  const data = JSON.parse(raw);
+async function readJsonArrayIfExists(filePath) {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      throw new Error(`الملف ${path.basename(filePath)} يجب أن يكون مصفوفة مقالات.`);
+    }
+    return parsed;
+  } catch (err) {
+    if (err && err.code === "ENOENT") return [];
+    throw err;
+  }
+}
 
-  if (!Array.isArray(data)) {
-    throw new Error("articles_3.json يجب أن يكون مصفوفة مقالات.");
+async function main() {
+  const baseArticles = await readJsonArrayIfExists(ARTICLES_JSON);
+  const newArticles = await readJsonArrayIfExists(NEW_ARTICLES_JSON);
+
+  const merged = [...baseArticles, ...newArticles];
+  if (merged.length === 0) {
+    throw new Error("لم يتم العثور على مقالات في articles.json أو new-articles.json.");
   }
 
-  const seenSlugs = new Set();
-  const normalized = data.map((item, idx) => {
+  const bySlug = new Map();
+
+  merged.forEach((item, idx) => {
     const slug = String(item.slug || "").trim();
-    if (!slug) throw new Error(`المقال رقم ${idx} يفتقد إلى slug.`);
-    if (seenSlugs.has(slug)) throw new Error(`تكرار في slug: ${slug}`);
-    seenSlugs.add(slug);
+    if (!slug) {
+      throw new Error(`المقال رقم ${idx} يفتقد إلى slug.`);
+    }
 
     const img = normalizeImgPath(item.img);
     const fallbackImg = normalizeImgPath(item.fallbackImg || item.img);
 
-    return {
+    bySlug.set(slug, {
       slug,
       cat: item.cat ?? "",
       title: item.title ?? "",
@@ -94,8 +115,10 @@ async function main() {
       img,
       fallbackImg,
       sections: Array.isArray(item.sections) ? item.sections : [],
-    };
+    });
   });
+
+  const normalized = Array.from(bySlug.values());
 
   await fs.mkdir(OUT_DIR, { recursive: true });
   await fs.writeFile(NORMALIZED_JSON, JSON.stringify(normalized, null, 2), "utf8");
@@ -105,7 +128,7 @@ async function main() {
     await fs.writeFile(outPath, renderArticleHtml(article), "utf8");
   }
 
-  console.log(`تم فحص وتوحيد ${normalized.length} مقالاً وتوليد صفحاتهم في ${OUT_DIR}`);
+  console.log(`تمت مزامنة ${normalized.length} مقالاً وحفظها في ${NORMALIZED_JSON}`);
 }
 
 main().catch((err) => {
