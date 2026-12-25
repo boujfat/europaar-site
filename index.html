@@ -49,7 +49,6 @@
   }
 }
 </script>
-<script type="application/ld+json" id="articleSchema"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9376989417222429" crossorigin="anonymous"></script>
 <title>أوروبا بالعربية | أخبار أوروبا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +89,7 @@ header { position: sticky; top: 0; z-index: 30; background: #0b1633; border-bott
 .brand-center { flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; min-width: 0; text-align: center; }
 .brand-center h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: 900; color: #ffffff; }
 .brand-center h1 span { color: var(--light); }
-.logo-icon { background: #ffffff; color: #0b1633; border-radius: 50%; width: 46px; height: 46px; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; border: 2px solid rgba(255, 255, 255, 0.9); }
+.logo-icon { background: #ffffff; color: #0b1633; border-radius: 50%; width: 46px; height: 46px; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; border: 2px solid rgba(255, 255, 255, 0.9); font-weight: 900; font-size: 13px; }
 .logo-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cat-bar { background: #ffffff; color: #0d172a; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #cbd5e1; display: flex; align-items: center; gap: 6px; padding: 7px 4%; overflow-x: auto; scrollbar-width: none; }
 .cat-bar::-webkit-scrollbar { display: none; }
@@ -151,6 +150,7 @@ header { position: sticky; top: 0; z-index: 30; background: #0b1633; border-bott
 .card:hover { transform: translateY(-3px); border-color: var(--light); background: var(--card-hover); }
 .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%; display: block; }
 .card-content { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .category { color: var(--accent); font-size: 12px; font-weight: 800; }
 .card h3 { font-size: 18px; line-height: 1.65; margin: 8px 0 8px; font-weight: 800; }
 .card-summary { font-size: 13px; color: #b7c6e0; line-height: 1.6; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -162,12 +162,15 @@ header { position: sticky; top: 0; z-index: 30; background: #0b1633; border-bott
 .newsletter { background: linear-gradient(120deg, #102c68, #172c56); padding: 28px 22px; border-radius: 20px; text-align: center; margin: 30px 0; border: 1px solid rgba(98, 165, 255, 0.25); }
 .newsletter h2 { margin: 8px 0; font-size: 22px; }
 .newsletter p { color: #d6e2fa; margin: 0 auto 14px; max-width: 520px; font-size: 14px; }
+.newsletter p a { color: var(--gold); text-decoration: underline; }
 .newsletter input { background: #0d1830; border: 1px solid #40516e; padding: 13px 15px; border-radius: 12px; color: #fff; width: 100%; max-width: 420px; margin: 0 auto 12px; display: block; }
 .newsletter button { background: var(--blue); color: #fff; border: 0; padding: 12px 24px; border-radius: 12px; font-weight: 700; }
 #message { color: #72dcb3; font-size: 13px; margin-top: 10px; font-weight: 700; }
 .back-to-top { position: fixed; bottom: 20px; left: 20px; z-index: 35; width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #ffffff; border: 1px solid var(--light); font-size: 18px; font-weight: 900; display: none; place-items: center; }
 .back-to-top.visible { display: grid; }
 footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(--muted); margin-top: 40px; font-size: 13px; line-height: 1.9; border-top: 1px solid var(--border); }
+footer h2 { color: #fff; margin: 0 0 6px; }
+footer p { margin: 6px 0 0; }
 .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 16px; }
 .footer-links a { background: #1b2942; color: #dbe7ff; border: 1px solid var(--border); padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; }
 .ad-slot-wrap { margin: 22px 0; padding: 10px 12px 12px; background: rgba(16, 27, 52, 0.72); border: 1px dashed rgba(98, 165, 255, 0.25); border-radius: 16px; text-align: center; min-height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
@@ -176,6 +179,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 .ea-toast { position: fixed; bottom: 24px; right: 24px; z-index: 80; background: #10244a; color: #ffffff; border: 1px solid var(--accent); border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 800; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
 .ea-toast.show { opacity: 1; transform: translateY(0); }
 .featured-latest-wrap { margin-top: 22px; }
+.featured-latest-wrap .section-title { margin-top: 22px; }
 .featured-card { background: linear-gradient(135deg, #132346 0%, #182b52 100%); border: 1px solid #354e7d; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1.15fr 1fr; cursor: pointer; }
 .featured-card img { width: 100%; height: 100%; min-height: 250px; max-height: 330px; object-fit: cover; object-position: center 20%; display: block; }
 .featured-card-body { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -184,6 +188,9 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 .read-time-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(98, 165, 255, 0.12); color: var(--light); border: 1px solid rgba(98, 165, 255, 0.25); padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .featured-card h3 { font-size: 20px; line-height: 1.55; margin: 0 0 10px; font-weight: 900; color: #ffffff; }
 .featured-card p { font-size: 13.5px; color: #c5d4ed; line-height: 1.7; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.brand-note { text-align: center; }
+.brand-note p { color: var(--muted); margin: 6px 0 0; }
+.newsletter-icon { font-size: 36px; }
 @media (max-width: 768px) { .featured-card { grid-template-columns: 1fr; } .featured-card img { min-height: 195px; max-height: 230px; } }
 @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } .drawer-nav { grid-template-columns: 1fr; } }
 </style>
@@ -201,7 +208,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
       <h1>أوروبا <span>بالعربية</span></h1>
     </a>
     <a href="/" onclick="goHome(event)" aria-label="شعار أوروبا بالعربية" class="logo-icon">
-      <img src="images/logo.jpg" alt="شعار أوروبا بالعربية" onerror="this.outerHTML='EU'">
+      <img id="brandLogoImg" src="images/logo.jpg" alt="شعار أوروبا بالعربية">
     </a>
   </div>
   <div class="cat-bar" id="catBar" aria-label="الأقسام الرئيسية">
@@ -245,7 +252,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 
 <main class="container">
   <section class="featured-latest-wrap" id="featuredLatestSection" aria-label="آخر مقال">
-    <div class="section-title" style="margin-top: 22px;">
+    <div class="section-title">
       <h2>🆕 آخر مقال</h2>
       <span>الأحدث نشراً</span>
     </div>
@@ -277,7 +284,7 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 
   <div class="ad-slot-wrap" aria-label="مساحة إعلانية">
     <span class="ad-slot-label">إعلان</span>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9376989417222429" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-9376989417222429" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </div>
 
   <div class="section-title" id="news">
@@ -325,13 +332,13 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
 
   <div class="ad-slot-wrap" aria-label="مساحة إعلانية">
     <span class="ad-slot-label">إعلان</span>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9376989417222429" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-9376989417222429" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </div>
 
   <section class="newsletter">
-    <div style="font-size:36px">✈️</div>
+    <div class="newsletter-icon">✈️</div>
     <h2>النشرة الإخبارية لأوروبا</h2>
-    <p>اشترك ليصلك ملخص الأخبار والتحديثات الأوروبية أولاً بأول. (يمكنك مراسلتنا مباشرة عبر <a href="mailto:europaarabi@gmail.com" style="color:var(--gold);text-decoration:underline">europaarabi@gmail.com</a>).</p>
+    <p>اشترك ليصلك ملخص الأخبار والتحديثات الأوروبية أولاً بأول. (يمكنك مراسلتنا مباشرة عبر <a href="mailto:europaarabi@gmail.com">europaarabi@gmail.com</a>).</p>
     <form onsubmit="subscribe(event)">
       <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
       <button type="submit">اشترك الآن</button>
@@ -339,23 +346,23 @@ footer { padding: 32px 5%; text-align: center; background: #101a32; color: var(-
     <p id="message"></p>
   </section>
 
-  <div class="sidebox" style="text-align:center">
+  <div class="sidebox brand-note">
     <h2>أوروبا بالعربية</h2>
-    <p style="color:var(--muted);margin:6px 0 0">صوت الجالية والشارع الأوروبي الناطق بالعربية.</p>
+    <p>صوت الجالية والشارع الأوروبي الناطق بالعربية.</p>
   </div>
 </main>
 
 <button type="button" class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة إلى الأعلى">↑</button>
 
 <footer>
-  <h2 style="color:#fff;margin:0 0 6px">أوروبا بالعربية</h2>
+  <h2>أوروبا بالعربية</h2>
   <div>أخبار الهجرة والإقامة والعمل والسياسة والاقتصاد في أوروبا.</div>
   <div class="footer-links">
     <a href="/about.html">من نحن</a>
     <a href="/privacy.html">سياسة الخصوصية</a>
     <a href="/contact.html">اتصل بنا</a>
   </div>
-  <p style="margin:6px 0 0">جميع الحقوق محفوظة © <span id="year"></span> أوروبا بالعربية</p>
+  <p>جميع الحقوق محفوظة © <span id="year"></span> أوروبا بالعربية</p>
 </footer>
 
 <script>
@@ -450,6 +457,18 @@ function formatPublishTime(item) {
 function estimateReadTime(item) {
   const words = extractArticleSearchText(item).trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 180));
+}
+
+function attachFallbackHandlers(root = document) {
+  root.querySelectorAll('img[data-fallback]').forEach(img => {
+    if (img.dataset.fbBound) return;
+    img.dataset.fbBound = '1';
+    img.addEventListener('error', () => {
+      if (img.dataset.fbDone) return;
+      img.dataset.fbDone = '1';
+      img.src = img.dataset.fallback || 'images/logo.jpg';
+    });
+  });
 }
 
 function toggleCustomDropdown(dropdownId, e) {
@@ -554,8 +573,8 @@ function renderFeaturedLatest() {
   const imgSrc = escapeHtml(latest.img || 'images/logo.jpg');
   const fallbackSrc = escapeHtml(latest.fallbackImg || 'images/logo.jpg');
   containerEl.innerHTML = `
-    <article class="featured-card" onclick="window.location.href='${href}'">
-      <img src="${imgSrc}" data-fallback="${fallbackSrc}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}" alt="${escapeHtml(latest.title)}">
+    <article class="featured-card" data-href="${href}">
+      <img src="${imgSrc}" data-fallback="${fallbackSrc}" alt="${escapeHtml(latest.title)}">
       <div class="featured-card-body">
         <div>
           <div class="featured-badge-row">
@@ -575,6 +594,11 @@ function renderFeaturedLatest() {
         </div>
       </div>
     </article>`;
+  attachFallbackHandlers(containerEl);
+  containerEl.querySelector('.featured-card')?.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    window.location.href = getArticlePath(latest, 0);
+  });
 }
 
 function render(list) {
@@ -603,10 +627,10 @@ function render(list) {
     const titleHtml = isSearchMode ? highlightQuery(a.title, rawQuery) : escapeHtml(a.title);
     const snippetHtml = isSearchMode ? highlightQuery(getSearchSnippet(a, rawQuery), rawQuery) : escapeHtml(getSearchSnippet(a, rawQuery));
     return `
-      <article class="card" onclick="window.location.href='${href}'">
-        <img src="${imgSrc}" data-fallback="${fallbackSrc}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}" alt="${escapeHtml(a.title)}" loading="lazy">
+      <article class="card" data-index="${realIndex}" data-href="${href}">
+        <img src="${imgSrc}" data-fallback="${fallbackSrc}" alt="${escapeHtml(a.title)}" loading="lazy">
         <div class="card-content">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div class="card-top-row">
             <span class="category">${escapeHtml(a.cat)}</span>
             <span class="read-time-badge">⏱️ ${estimateReadTime(a)} د</span>
           </div>
@@ -623,7 +647,16 @@ function render(list) {
         </div>
       </article>`;
   }).join('');
+  attachFallbackHandlers(grid);
 }
+
+document.getElementById('newsGrid').addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const idx = Number(card.dataset.index);
+  if (!Number.isNaN(idx) && articles[idx]) window.location.href = getArticlePath(articles[idx], idx);
+});
 
 function filterNews(cat, btn, shouldScroll = false) {
   currentCategory = cat;
@@ -693,6 +726,13 @@ function showToast(msg) {
   toast.classList.add('show');
   clearTimeout(window.__eaToastTimer);
   window.__eaToastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+const logoImg = document.getElementById('brandLogoImg');
+if (logoImg) {
+  logoImg.addEventListener('error', () => {
+    logoImg.parentElement.textContent = 'EU';
+  }, { once: true });
 }
 
 document.getElementById('date').textContent = new Date().toLocaleDateString('ar', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
