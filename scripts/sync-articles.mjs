@@ -64,7 +64,7 @@ function renderArticleHtml(article) {
       <h1>${escapeHtml(article.title)}</h1>
       <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(article.publishedAt)}</time>
     </header>
-    ${article.img ? `<img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.title)}" />` : ""}
+    ${article.img ? `<img src="${escapeHtml(normalizeImgPath(article.img))}" alt="${escapeHtml(article.title)}" />` : ""}
     ${sectionsHtml}
   </article>
 </body>
@@ -90,7 +90,7 @@ async function main() {
   const baseArticles = await readJsonArrayIfExists(ARTICLES_JSON);
   const newArticles = await readJsonArrayIfExists(NEW_ARTICLES_JSON);
 
-  const merged = [...baseArticles, ...newArticles];
+  const merged = [...newArticles, ...baseArticles];
   if (merged.length === 0) {
     throw new Error("لم يتم العثور على مقالات في articles.json أو new-articles.json.");
   }
@@ -103,8 +103,8 @@ async function main() {
       throw new Error(`المقال رقم ${idx} يفتقد إلى slug.`);
     }
 
-    const img = normalizeImgPath(item.img);
-    const fallbackImg = normalizeImgPath(item.fallbackImg || item.img);
+    const img = String(item.img || "").trim();
+    const fallbackImg = String(item.fallbackImg || item.img || "").trim();
 
     bySlug.set(slug, {
       slug,
@@ -121,6 +121,7 @@ async function main() {
   const normalized = Array.from(bySlug.values());
 
   await fs.mkdir(OUT_DIR, { recursive: true });
+  await fs.writeFile(ARTICLES_JSON, JSON.stringify(normalized, null, 2), "utf8");
   await fs.writeFile(NORMALIZED_JSON, JSON.stringify(normalized, null, 2), "utf8");
 
   for (const article of normalized) {
@@ -128,7 +129,7 @@ async function main() {
     await fs.writeFile(outPath, renderArticleHtml(article), "utf8");
   }
 
-  console.log(`تمت مزامنة ${normalized.length} مقالاً وحفظها في ${NORMALIZED_JSON}`);
+  console.log(`تمت مزامنة ${normalized.length} مقالاً وحفظها في ${ARTICLES_JSON} و ${NORMALIZED_JSON}`);
 }
 
 main().catch((err) => {
